@@ -216,3 +216,15 @@ postprocess_video.py --duration 18 --fps 30 --no-palindrome
   归各自权利人所有，含商标元素的成品**不得商业分发**。
 - 生成的山水/花鸟等原创壁纸与动态壁纸可自由使用。
 - 模型许可：Qwen-Image、Wan2.2 遵循其官方许可（详见各模型仓库）。
+
+
+## 评估与闭环
+
+```bash
+python3 scripts/eval_report.py     # v1 技术质量：清晰度/曝光/OCR文字/查重/一致性/视频稳定性
+python3 scripts/eval_vlm.py        # v2 语义评估：Qwen3-VL 检艺术字/主体/瑕疵/满版
+python3 scripts/auto_fix.py        # 闭环：评估 fail 项自动换种子重生成并复检
+bash scripts/run_all.sh            # 一键全流程（元素→图标→壁纸→卡片→分层→视频→打包→QA→评估）
+bash scripts/run_all.sh icons qa   # 只跑指定阶段
+```
+评估报告：`output/eval/report.json`（v1）+ `output/eval/vlm_report.json`（v2 语义）
