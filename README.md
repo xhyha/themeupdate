@@ -228,3 +228,12 @@ bash scripts/run_all.sh            # 一键全流程（元素→图标→壁纸�
 bash scripts/run_all.sh icons qa   # 只跑指定阶段
 ```
 评估报告：`output/eval/report.json`（v1）+ `output/eval/vlm_report.json`（v2 语义）
+
+## 远程预览隧道（自动看门狗）
+
+```bash
+setsid bash scripts/tunnel_watchdog.sh &    # 启动后常驻
+```
+- 每 5 分钟自检：服务掉线自动重启 http.server；隧道断线/限流自动重开
+- **最新地址始终在** `output/tunnel_url.txt`
+- 手动查看：`cat output/tunnel_url.txt`
