@@ -64,6 +64,18 @@ def regen_icon(icon_id, seed):
 
     from postprocess_icons import corner_color, square_crop
     master = outs[0][0]
+    # 规范化命名：清掉该 id 的旧后缀文件，统一为 <id>_00001_.png
+    import re as _re
+    mdir = os.path.dirname(master)
+    for f in glob.glob(os.path.join(mdir, icon_id + "_*.png")):
+        if os.path.abspath(f) != os.path.abspath(master):
+            os.remove(f)
+    canon = os.path.join(mdir, f"{icon_id}_00001_.png")
+    if os.path.abspath(master) != os.path.abspath(canon):
+        if os.path.exists(canon):
+            os.remove(canon)
+        os.rename(master, canon)
+        master = canon
     im = Image.open(master).convert("RGB")
     bg = corner_color(im)
     sq = square_crop(im, bg)

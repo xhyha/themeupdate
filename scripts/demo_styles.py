@@ -32,6 +32,11 @@ DEMO_COMFY = "/root/ComfyUI/output/demo"
 SHEET = os.path.join(ROOT, "output", "deliver_demo", "styles_sheet.png")
 FONT_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 
+from demo_styles_extra import EXTRA_STYLES
+
+
+
+
 NEG = ("低分辨率，低画质，模糊，噪点，文字，字母，数字，水印，签名，变形，"
        "脏边，裁切，多个主体，人物")
 
@@ -88,6 +93,9 @@ STYLES = {
         ],
     },
 }
+
+
+STYLES.update(EXTRA_STYLES)
 
 
 def find(prompt, cls):

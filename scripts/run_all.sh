@@ -15,6 +15,8 @@
 #   official  官方标准格式 hwt
 #   qa        四轮 QA 检查
 #   eval      内容质量评估
+#   ipcheck   VLM 版权/IP 风险审核
+#   autofix   评估 fail 项闭环自动重生成
 # ============================================================
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -22,7 +24,7 @@ cd "$(dirname "$0")/.."
 PY=python3
 THEME_ID=${THEME_ID:-candy_town}
 VIDEO_IMG=${VIDEO_IMG:-output/deliver/wallpapers/${THEME_ID}_mobile_1080x2340_00001_.jpg}
-STAGES=${@:-elements icons walls cards layered video package official qa eval}
+STAGES=${@:-elements icons walls cards layered video package official qa eval ipcheck autofix}
 
 run() { echo; echo "========== [ $1 ] =========="; shift; "$@"; }
 
@@ -63,6 +65,10 @@ for st in $STAGES; do
       run qa $PY scripts/qa_theme.py ;;
     eval)
       run eval $PY scripts/eval_report.py ;;
+    ipcheck)
+      run ipcheck $PY scripts/ip_check.py ;;
+    autofix)
+      run autofix $PY scripts/auto_fix.py ;;
     *) echo "未知阶段: $st"; exit 1 ;;
   esac
 done
