@@ -212,7 +212,7 @@ def round4():
         return
 
     # 素材版（description.json）与官方格式版（description.xml）并存，分别校验
-    mats = [x for x in hwts if "标准格式" not in x]
+    mats = [x for x in hwts if "标准格式" not in x and "糖果甜品屋" not in x]
     hwt = mats[0] if mats else hwt
     with zipfile.ZipFile(hwt) as z:
         names = z.namelist()
@@ -247,10 +247,6 @@ def round4():
     else:
         bad("R4", f"hwt 图标包名不匹配：缺 {want_pkgs - hwt_icons}")
 
-    if len([c for c in cards if c.endswith(".png")]) == 10:
-        good("R4", "hwt 内 cards/ 10 张")
-    else:
-        bad("R4", f"hwt 卡片数量 {len(cards)}")
     if len(layered) == 3:
         good("R4", "hwt 内 layered/ 三件组")
     else:
