@@ -11,7 +11,8 @@
 #   cards     10 款百变卡片 + 后处理
 #   layered   分层壁纸合成
 #   video     14B 动态壁纸 + 1080×2340 后处理
-#   package   双格式主题包 + 交互/离线预览页
+#   package   双格式主题包
+#   previews  交互/离线预览页
 #   official  官方标准格式 hwt
 #   qa        四轮 QA 检查
 #   eval      内容质量评估
@@ -24,7 +25,7 @@ cd "$(dirname "$0")/.."
 PY=python3
 THEME_ID=${THEME_ID:-candy_town}
 VIDEO_IMG=${VIDEO_IMG:-output/deliver/wallpapers/${THEME_ID}_mobile_1080x2340_00001_.jpg}
-STAGES=${@:-elements icons walls cards layered video package official qa eval ipcheck autofix}
+STAGES=${@:-elements icons walls cards layered video package official previews qa eval ipcheck autofix}
 
 run() { echo; echo "========== [ $1 ] =========="; shift; "$@"; }
 
@@ -61,6 +62,9 @@ for st in $STAGES; do
       run previews-light $PY scripts/build_offline_preview.py --light ;;
     official)
       run official $PY scripts/build_hwt_official.py ;;
+    previews)
+      run previews $PY scripts/build_offline_preview.py
+      run previews-light $PY scripts/build_offline_preview.py --light ;;
     qa)
       run qa $PY scripts/qa_theme.py ;;
     eval)

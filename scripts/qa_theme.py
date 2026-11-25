@@ -256,17 +256,21 @@ def round4():
     else:
         bad("R4", f"hwt 分层数量 {len(layered)}")
 
+    import yaml as _y
+    _cards_cfg = _y.safe_load(open(os.path.join(ROOT, "prompts", "cards.yaml"),
+                                   encoding="utf-8"))
     cards_png = len([c for c in cards if c.endswith(".png")])
+    cards_want = len(_cards_cfg["cards"])
     if desc and desc.get("icon_count") == 30 \
-            and desc.get("versatile_cards", {}).get("count") == cards_png \
+            and desc.get("versatile_cards", {}).get("count") == cards_want \
             and desc.get("layered_wallpaper"):
         good("R4", "description 元数据齐全")
     else:
         bad("R4", f"description 元数据异常: {str(desc)[:200]}")
-    if cards_png == 10:
-        good("R4", f"hwt 内 cards/ {cards_png} 张 PNG")
+    if cards_png == cards_want:
+        good("R4", f"hwt 内 cards/ {cards_png} 张 PNG（与 cards.yaml 一致）")
     else:
-        bad("R4", f"hwt 卡片 PNG 数量 {cards_png}")
+        bad("R4", f"hwt 卡片 PNG 数量 {cards_png}，应为 {cards_want}")
 
     # 预览页：引用无缺失、无未渲染占位符、无旧风格文字
     for page in ("preview.html", "preview_offline.html", "preview_light.html"):

@@ -40,10 +40,10 @@ APPS = {
 }
 DOCK = ["wechat", "alipay", "amap", "neteasemusic"]
 GRID = [k for k in APPS if k not in DOCK][:20]
-ELTS = {"donut_strawberry": "草莓甜甜圈", "lollipop_spiral": "螺旋棒棒糖",
-        "cupcake_cherry": "樱桃杯子蛋糕", "macaron_stack": "马卡龙三叠",
-        "candy_cane": "彩虹拐杖糖", "gummy_bear": "软糖小熊"}
-THEME_NAME = "糖果甜品屋 · 治愈糖果风"
+ELTS = {"coin_pile": "金币堆", "treasure_chest": "宝箱",
+        "chubby_dragon": "圆墩小胖龙", "mana_crystal": "能量水晶",
+        "star_three": "三星评级", "hex_tile": "六边形棋盘格"}
+THEME_NAME = "萌棋幻想 · 萌系自走棋"
 
 
 def icon(app):
@@ -102,11 +102,11 @@ def main():
                 return h
         return hits[0]
 
-    lock = pick_wall("candy_town", "mobile")
-    desk = pick_wall("candy_town", "desktop")
+    lock = pick_wall("arena_gold", "mobile")
+    desk = pick_wall("arena_gold", "desktop")
     lw = os.path.join(DELIVER, "layered_wallpapers")
-    lbg = os.path.join(lw, "candy_town_mobile_bg.png")
-    lfg = os.path.join(lw, "candy_town_mobile_fg.png")
+    lbg = os.path.join(lw, "arena_gold_mobile_bg.png")
+    lfg = os.path.join(lw, "arena_gold_mobile_fg.png")
     vids = sorted(glob.glob(os.path.join(DELIVER, "live_wallpaper", "*_1080x2340.mp4")),
                   key=os.path.getmtime, reverse=True)
 
@@ -137,7 +137,7 @@ def main():
         U[f"card_{cid}"] = webp_uri(f, (300, 600) if "tall" in cid else (300, 300))
     if light:
         merged = os.path.join(DELIVER, "layered_wallpapers",
-                              "candy_town_mobile_merged.jpg")
+                              "arena_gold_mobile_merged.jpg")
         U["video"] = jpg_uri(merged, ph)
         video_len = os.path.getsize(merged)
         print(f"  (light 模式：动态壁纸以静帧替代) {video_len/1e3:.0f}KB")
@@ -153,26 +153,20 @@ def main():
                         f'<span>{APPS[k]}</span></div>' for k in APPS)
     elts = "".join(f'<div><div class="elt"><img src="{U[f"el_{k}"]}"></div>'
                    f'<div class="eltname">{v}</div></div>' for k, v in ELTS.items())
-    card_ids0 = ["clock_sleep", "clock_paw", "clock_bone", "clock_house"]
-    card_ids1 = ["weather_sun", "weather_rain", "music_headset"]
-    card_ids2 = ["clock_tall", "weather_tall", "gallery_tall"]
-    card0_0 = U["card_clock_sleep"]; card1_0 = U["card_weather_sun"]; card2_0 = U["card_clock_tall"]
+    card_ids0 = ["dragon_bronze", "dragon_silver", "dragon_gold"]
+    card_ids1 = ["trait_banner", "coin_gold", "item_potion"]
+    card_ids2 = ["arena_tall", "battle_tall", "rest_tall"]
+    card0_0 = U["card_dragon_bronze"]; card1_0 = U["card_trait_banner"]; card2_0 = U["card_arena_tall"]
     card_gallery = "".join(
         f'<div><div class="elt"><img src="{U[f"card_{cid}"]}"></div>'
         f'<div class="eltname">{cid}</div></div>'
         for ids in (card_ids0, card_ids1, card_ids2) for cid in ids)
-    card_clock_sleep = U["card_clock_sleep"]
-    card_clock_paw = U["card_clock_paw"]
-    card_clock_bone = U["card_clock_bone"]
-    card_clock_house = U["card_clock_house"]
-    card_weather_sun = U["card_weather_sun"]
-    card_weather_rain = U["card_weather_rain"]
-    card_music_headset = U["card_music_headset"]
-    card_clock_tall = U["card_clock_tall"]
-    card_weather_tall = U["card_weather_tall"]
-    card_gallery_tall = U["card_gallery_tall"]
-    el_donut_strawberry = U["el_donut_strawberry"]
 
+    # 暴露为全局名供 HTML f-string 引用
+    for cid in card_ids0 + card_ids1 + card_ids2:
+        globals()[f"card_{cid}"] = U[f"card_{cid}"]
+    for k in ELTS:
+        globals()[f"el_{k}"] = U[f"el_{k}"]
     html = f"""<!DOCTYPE html>
 <html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -272,16 +266,16 @@ label{{display:flex;gap:8px;align-items:center;justify-content:center;margin-top
 <div class="panel"><h2>3D 元素（透明 PNG / WebP）</h2><div class="eltgrid">{elts}</div></div>
 <div class="panel"><h2>30 个应用图标</h2><div class="sheet">{all_icons}</div></div>
 
-<div class="note">主题包：糖果甜品屋.hwt（description.json + wallpaper + lockscreen + cards/ + layered/ + icons/包名.png × 30）。
+<div class="note">主题包：萌棋幻想.hwt（description.json + wallpaper + lockscreen + cards/ + layered/ + icons/包名.png × 30）。
 三方图标仅供个人主题练习，请勿商业分发。本文件为单文件离线版，可直接转发他人打开。</div>
 
 <script>const t=document.getElementById('t'),f=document.getElementById('fg');
 t.addEventListener('change',()=>{{f.style.opacity=t.checked?1:0}});
 
 const cardSets={{
-  card0:["{card_clock_sleep}","{card_clock_paw}","{card_clock_bone}","{card_clock_house}"],
-  card1:["{card_weather_sun}","{card_weather_rain}","{card_music_headset}"],
-  card2:["{card_clock_tall}","{card_weather_tall}","{card_gallery_tall}"]}};
+  card0:["{card_dragon_bronze}","{card_dragon_silver}","{card_dragon_gold}"],
+  card1:["{card_trait_banner}","{card_coin_gold}","{card_item_potion}"],
+  card2:["{card_arena_tall}","{card_battle_tall}","{card_rest_tall}"}};
 const idx={{card0:0,card1:0,card2:0}};
 for(const id of Object.keys(cardSets)){{
   const el=document.getElementById(id);
@@ -304,7 +298,7 @@ mascot.addEventListener('click',()=>{{
 const desk=document.getElementById('cardDesk');
 desk.addEventListener('click',e=>{{
   const r=desk.getBoundingClientRect();
-  const m=document.createElement('img');m.className='pawmark';m.src="{el_donut_strawberry}";
+  const m=document.createElement('img');m.className='pawmark';m.src="{el_coin_pile}";
   m.style.left=(e.clientX-r.left-20)+'px';m.style.top=(e.clientY-r.top-20)+'px';
   m.style.setProperty('--rot',(Math.random()*60-30)+'deg');
   desk.appendChild(m);setTimeout(()=>m.remove(),1100);

@@ -37,7 +37,7 @@ def dekey_magenta(im):
     hsv = np.asarray(im.convert("RGB").convert("HSV")).astype(np.int16)
     rgba = np.asarray(im.convert("RGBA")).copy()
     h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
-    hue_hit = ((h >= 75) & (h <= 150))  # 106°~212°：绿到青色带
+    hue_hit = ((h >= 45) & (h <= 150))  # 63°~212°：黄绿到青色带（绿幕反光常偏黄绿）
     hit = hue_hit & (s > 60) & (v > 45)
     rgba[..., 3][hit] = 0
     # 软化边缘：对命中区膨胀 1px 后再整体收缩羽化，去掉半透明洋红晕
