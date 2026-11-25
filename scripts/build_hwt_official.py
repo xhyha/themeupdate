@@ -29,8 +29,8 @@ OUT = os.path.join(ROOT, "output", "theme_package")
 FONT_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 FONT_REG = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 
-TITLE = "萌棋幻想"
-TITLE_CN = "萌棋幻想 · 萌系自走棋"
+TITLE = "锤锤乐"
+TITLE_CN = "锤锤乐 · 萌地鼠打地鼠"
 AUTHOR = "ComfyUI 主题工坊"
 
 # 与 build_theme_package.py 的 APPS 包名映射保持一致
@@ -91,13 +91,13 @@ def font(size, bold=True):
 
 def wall_desktop():
     hits = [h for h in glob.glob(os.path.join(DELIVER, "wallpapers",
-                                              "arena_gold_desktop_*.jpg"))]
+                                              "meadow_day_desktop_*.jpg"))]
     return Image.open(hits[0]).convert("RGB")
 
 
 def wall_lock():
     hits = [h for h in glob.glob(os.path.join(DELIVER, "wallpapers",
-                                              "arena_gold_mobile_*.jpg"))]
+                                              "meadow_day_mobile_*.jpg"))]
     return Image.open(hits[0]).convert("RGB")
 
 

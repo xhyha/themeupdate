@@ -32,19 +32,19 @@ run() { echo; echo "========== [ $1 ] =========="; shift; "$@"; }
 for st in $STAGES; do
   case $st in
     elements)
-      run elements $PY scripts/batch_elements.py
+      run elements $PY scripts/batch_elements.py ${ELEMS_ONLY:+--only "$ELEMS_ONLY"} --force
       run elements-post $PY scripts/postprocess_elements.py ;;
     icons)
-      run icons $PY scripts/batch_icons.py
+      run icons $PY scripts/batch_icons.py --force
       rm -f /root/ComfyUI/output/icons/master/icon_master_*.png
       run icons-post $PY scripts/postprocess_icons.py \
         --input /root/ComfyUI/output/icons/master --output output/deliver/icons ;;
     walls)
-      run walls $PY scripts/batch_wallpapers.py --all --kind both
+      run walls $PY scripts/batch_wallpapers.py --all --kind both --force
       run walls-post $PY scripts/postprocess_wallpapers.py \
         --input /root/ComfyUI/output/wallpapers --output output/deliver/wallpapers ;;
     cards)
-      run cards $PY scripts/batch_cards.py
+      run cards $PY scripts/batch_cards.py --force
       run cards-post $PY scripts/postprocess_cards.py ;;
     layered)
       run layered $PY scripts/build_layered_wallpapers.py ;;

@@ -40,10 +40,10 @@ APPS = {
 }
 DOCK = ["wechat", "alipay", "amap", "neteasemusic"]
 GRID = [k for k in APPS if k not in DOCK][:20]
-ELTS = {"coin_pile": "金币堆", "treasure_chest": "宝箱",
-        "chubby_dragon": "圆墩小胖龙", "mana_crystal": "能量水晶",
-        "star_three": "三星评级", "hex_tile": "六边形棋盘格"}
-THEME_NAME = "萌棋幻想 · 萌系自走棋"
+ELTS = {"mole_normal": "地鼠·微笑", "mole_bonked": "地鼠·晕眩",
+        "mole_happy": "地鼠·皇冠", "hammer_plush": "毛绒木锤",
+        "grass_hole": "草地洞口", "star_gold": "金色星星"}
+THEME_NAME = "锤锤乐 · 萌地鼠打地鼠"
 
 
 def icon(app):
@@ -102,11 +102,11 @@ def main():
                 return h
         return hits[0]
 
-    lock = pick_wall("arena_gold", "mobile")
-    desk = pick_wall("arena_gold", "desktop")
+    lock = pick_wall("meadow_day", "mobile")
+    desk = pick_wall("meadow_day", "desktop")
     lw = os.path.join(DELIVER, "layered_wallpapers")
-    lbg = os.path.join(lw, "arena_gold_mobile_bg.png")
-    lfg = os.path.join(lw, "arena_gold_mobile_fg.png")
+    lbg = os.path.join(lw, "meadow_day_mobile_bg.png")
+    lfg = os.path.join(lw, "meadow_day_mobile_fg.png")
     vids = sorted(glob.glob(os.path.join(DELIVER, "live_wallpaper", "*_1080x2340.mp4")),
                   key=os.path.getmtime, reverse=True)
 
@@ -137,7 +137,7 @@ def main():
         U[f"card_{cid}"] = webp_uri(f, (300, 600) if "tall" in cid else (300, 300))
     if light:
         merged = os.path.join(DELIVER, "layered_wallpapers",
-                              "arena_gold_mobile_merged.jpg")
+                              "meadow_day_mobile_merged.jpg")
         U["video"] = jpg_uri(merged, ph)
         video_len = os.path.getsize(merged)
         print(f"  (light 模式：动态壁纸以静帧替代) {video_len/1e3:.0f}KB")
@@ -266,7 +266,7 @@ label{{display:flex;gap:8px;align-items:center;justify-content:center;margin-top
 <div class="panel"><h2>3D 元素（透明 PNG / WebP）</h2><div class="eltgrid">{elts}</div></div>
 <div class="panel"><h2>30 个应用图标</h2><div class="sheet">{all_icons}</div></div>
 
-<div class="note">主题包：萌棋幻想.hwt（description.json + wallpaper + lockscreen + cards/ + layered/ + icons/包名.png × 30）。
+<div class="note">主题包：锤锤乐.hwt（description.json + wallpaper + lockscreen + cards/ + layered/ + icons/包名.png × 30）。
 三方图标仅供个人主题练习，请勿商业分发。本文件为单文件离线版，可直接转发他人打开。</div>
 
 <script>const t=document.getElementById('t'),f=document.getElementById('fg');
@@ -298,7 +298,7 @@ mascot.addEventListener('click',()=>{{
 const desk=document.getElementById('cardDesk');
 desk.addEventListener('click',e=>{{
   const r=desk.getBoundingClientRect();
-  const m=document.createElement('img');m.className='pawmark';m.src="{el_coin_pile}";
+  const m=document.createElement('img');m.className='pawmark';m.src="{el_hammer_plush}";
   m.style.left=(e.clientX-r.left-20)+'px';m.style.top=(e.clientY-r.top-20)+'px';
   m.style.setProperty('--rot',(Math.random()*60-30)+'deg');
   desk.appendChild(m);setTimeout(()=>m.remove(),1100);

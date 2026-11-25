@@ -29,7 +29,7 @@ ASSETS = os.path.join(OUT, "assets")
 FONT_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 FONT_REG = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 
-THEME_NAME = "萌棋幻想 · 萌系自走棋"
+THEME_NAME = "锤锤乐 · 萌地鼠打地鼠"
 THEME_AUTHOR = "ComfyUI 主题工坊"
 
 # 应用 id -> (中文名, Android 包名)。包名为社区常用映射，个别应用
@@ -217,7 +217,7 @@ def build_hwt(pairs, icon_files):
     icons_dir = os.path.join(pkg_dir, "icons")
     os.makedirs(icons_dir)
 
-    preferred = [x for x in pairs if x[2] == "arena_gold"]
+    preferred = [x for x in pairs if x[2] == "meadow_day"]
     desk0, lock0, tid, _ = (preferred or pairs)[0]
     shutil.copy2(desk0, os.path.join(pkg_dir, "wallpaper_01.jpg"))
     shutil.copy2(lock0, os.path.join(pkg_dir, "lockscreen_01.jpg"))
@@ -247,7 +247,7 @@ def build_hwt(pairs, icon_files):
     layered_src = os.path.join(DELIVER, "layered_wallpapers")
     layered_dir = os.path.join(pkg_dir, "layered")
     layered_meta = []
-    for theme in ("arena_gold",):
+    for theme in ("meadow_day",):
         bgf = os.path.join(layered_src, f"{theme}_mobile_bg.png")
         fgf = os.path.join(layered_src, f"{theme}_mobile_fg.png")
         mgf = os.path.join(layered_src, f"{theme}_mobile_merged.jpg")
@@ -269,9 +269,9 @@ def build_hwt(pairs, icon_files):
         "name": THEME_NAME,
         "author": THEME_AUTHOR,
         "version": "1.1.0",
-        "description": "可爱糖果甜品主题：黄金棋盘竞技场 / 棉花糖天空 / 冰淇淋山谷等 8 款治愈系壁纸，"
-                       "软萌萌系对战兽图标，共 8 张桌面壁纸、8 张锁屏、30 个三方应用图标，"
-                       "附 3D 对战兽分层壁纸与百变卡片（背景层+前景层，支持视差）。",
+        "description": "可爱糖果甜品主题：阳光草坪锤锤场 / 棉花糖天空 / 冰淇淋山谷等 8 款治愈系壁纸，"
+                       "软萌萌地鼠游戏图标，共 8 张桌面壁纸、8 张锁屏、30 个三方应用图标，"
+                       "附 3D 地鼠分层壁纸与百变卡片（背景层+前景层，支持视差）。",
         "preview": [os.path.basename(prev_desk), os.path.basename(prev_lock)],
         "wallpaper_count": 2,
         "lockscreen_count": 1,
@@ -330,8 +330,8 @@ def build_html(pairs, prev_desk, prev_lock, video):
     card0_set = ",".join(f"'{u}'" for u in card_sets["card0"])
     card1_set = ",".join(f"'{u}'" for u in card_sets["card1"])
     card2_set = ",".join(f"'{u}'" for u in card_sets["card2"])
-    mascot = f"{a}/elements/chubby_dragon.png"
-    paw = f"{a}/elements/coin_pile.png"
+    mascot = f"{a}/elements/mole_happy.png"
+    paw = f"{a}/elements/hammer_plush.png"
     card_gallery = "".join(
         f'<div><div class="elt"><img src="{card_uri(cid)}"></div>'
         f'<div class="eltname">{cid}</div></div>'
@@ -445,14 +445,14 @@ def build_html(pairs, prev_desk, prev_lock, video):
   <div class="sub">{THEME_AUTHOR} · HarmonyOS 5/6 规范素材 · Qwen-Image 2.1 + Wan 2.2 生成 · 30 图标 / 8 壁纸 / 动态壁纸</div>
 
   <div class="row">
-    <div><div class="phone"><div class="screen" style="background-image:url('{a}/lock_arena_gold.jpg')">
+    <div><div class="phone"><div class="screen" style="background-image:url('{a}/lock_meadow_day.jpg')">
       <div class="status"><span>12:30</span><span class="r">▮▮ ᯤ ▉</span></div>
       <div class="lock-clock"><div class="t">12:30</div>
         <div class="d">11月13日 星期五 · 农历九月廿四</div></div>
       <div class="swipe">上滑解锁</div>
     </div></div><div class="cap"><b>锁屏</b>水墨/青绿锁屏壁纸 + 大时钟</div></div>
 
-    <div><div class="phone"><div class="screen" style="background-image:url('{a}/lock_arena_gold.jpg')">
+    <div><div class="phone"><div class="screen" style="background-image:url('{a}/lock_meadow_day.jpg')">
       <div class="status"><span>12:30</span><span class="r">▮▮ ᯤ ▉</span></div>
       <div class="widget"><div class="t">12:30</div>
         <div class="w">11月13日 周五 · 22° 晴 · 空气优</div></div>
@@ -468,14 +468,14 @@ def build_html(pairs, prev_desk, prev_lock, video):
   </div>
 
   <div class="wide">
-    <div><img src="{a}/desk_arena_gold.jpg" alt="桌面壁纸"><div class="cap"><b>桌面壁纸 3120×3120</b>黄金棋盘竞技场</div></div>
+    <div><img src="{a}/desk_meadow_day.jpg" alt="桌面壁纸"><div class="cap"><b>桌面壁纸 3120×3120</b>阳光草坪锤锤场</div></div>
     <div><img src="{a}/preview_desktop.jpg" alt="桌面合成预览"><div class="cap"><b>真机效果预览图</b>随 .hwt 打包的 preview_desktop.jpg</div></div>
   </div>
 
   <div class="panel">
     <h2>百变卡片 · 点一下换一款</h2>
     <div class="row">
-      <div><div class="phone"><div class="screen" id="cardDesk" style="background-image:url('{a}/lock_arena_gold.jpg')">
+      <div><div class="phone"><div class="screen" id="cardDesk" style="background-image:url('{a}/lock_meadow_day.jpg')">
         <div class="status"><span>12:30</span><span>▮▮ ᯤ ▉</span></div>
         <div class="cards-wrap">
           <img class="card wgt" id="card0" src="{card0_0}" title="点击切换样式">
@@ -501,11 +501,11 @@ def build_html(pairs, prev_desk, prev_lock, video):
     <h2>3D 糖果元素 · 分层壁纸（前景层可开关 + 点点彩蛋）</h2>
     <div class="row">
       <div><div class="phone"><div class="screen" style="background:#0e1216">
-        <img id="layerBg" src="{a}/arena_gold_mobile_bg.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-        <img id="layerFg" src="{a}/arena_gold_mobile_fg.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s">
+        <img id="layerBg" src="{a}/meadow_day_mobile_bg.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <img id="layerFg" src="{a}/meadow_day_mobile_fg.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s">
         <div class="badge">勾选下方开关体验分层</div>
       </div></div>
-      <div class="cap"><b>分层壁纸 · 黄金棋盘竞技场</b>
+      <div class="cap"><b>分层壁纸 · 阳光草坪锤锤场</b>
         <label style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px;cursor:pointer">
           <input type="checkbox" id="fgToggle" checked> 显示前景元素层（3D 毛球）</label>
       </div></div>
@@ -548,7 +548,7 @@ def build_html(pairs, prev_desk, prev_lock, video):
       mascot.classList.remove('wiggle'); void mascot.offsetWidth;
       mascot.classList.add('wiggle');
       const h = document.createElement('span');
-      h.className = 'heart'; h.textContent = ['💰','⭐','🐉'][Math.floor(Math.random()*3)];
+      h.className = 'heart'; h.textContent = ['🔨','⭐','🐹'][Math.floor(Math.random()*3)];
       const r = mascot.getBoundingClientRect(), p = mascot.offsetParent.getBoundingClientRect();
       h.style.left = (r.left - p.left + r.width/2 - 10 + (Math.random()*30-15)) + 'px';
       h.style.top = (r.top - p.top - 10) + 'px';
@@ -599,8 +599,8 @@ def main():
 
     # 预览页资源
     desk0, lock0, tid, _ = pairs[0]
-    shutil.copy2(lock0, os.path.join(ASSETS, "lock_arena_gold.jpg"))
-    shutil.copy2(desk0, os.path.join(ASSETS, "desk_arena_gold.jpg"))
+    shutil.copy2(lock0, os.path.join(ASSETS, "lock_meadow_day.jpg"))
+    shutil.copy2(desk0, os.path.join(ASSETS, "desk_meadow_day.jpg"))
     icons_dir = os.path.join(ASSETS, "icons")
     os.makedirs(icons_dir, exist_ok=True)
     for app in APPS:
@@ -622,10 +622,10 @@ def main():
         cid = os.path.basename(f).replace(".png", "").split("_00001_")[0]
         shutil.copy2(f, os.path.join(cards_dir, cid + ".png"))
     layered = os.path.join(DELIVER, "layered_wallpapers")
-    for fn in ("arena_gold_mobile_bg.png", "arena_gold_mobile_fg.png",
-               "arena_gold_mobile_merged.jpg",
-               "arena_gold_mobile_fg_arc.png",
-               "arena_gold_mobile_merged_arc.jpg"):
+    for fn in ("meadow_day_mobile_bg.png", "meadow_day_mobile_fg.png",
+               "meadow_day_mobile_merged.jpg",
+               "meadow_day_mobile_fg_arc.png",
+               "meadow_day_mobile_merged_arc.jpg"):
         src = os.path.join(layered, fn)
         if os.path.isfile(src):
             shutil.copy2(src, os.path.join(ASSETS, fn))
