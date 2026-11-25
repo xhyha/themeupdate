@@ -1,145 +1,144 @@
-# 30 个第三方应用图标概念（糖果甜品风格 · HarmonyOS 5/6 规范：256×256 PNG）
+# 30 个第三方应用图标概念（萌棋幻想 · 萌系自走棋对战风格）
 #
-# 说明：应用名称与图形仅供个人主题设计练习；商标归各自权利人所有，
-# 请勿将含他人商标的成品用于商业分发。
+# IP 说明：本主题为「自走棋对战玩法」的原创萌系演绎，
+# 不包含任何游戏厂商的 IP 角色、logo、名称；仅供个人主题设计练习。
 
 style: |
-  可爱糖果甜品风格应用图标，{app}。{motif}。
-  统一设计语言：圆角方形 squircle 底座，{palette}，糖霜质感与奶油裱花细节，
-  甜品拟物设计，糖果珠珠与彩虹糖点缀，软糯弹润的光泽，柔光打光，
-  甜甜的治愈感，居中构图，超精细细节。
-  纯色柔和背景，图标居中，无文字，无字母，无数字，无 logo，无水印，无外发光。
+  可爱萌系自走棋对战风格应用图标，{app}。{motif}。
+  统一设计语言：Q 版三头身圆墩造型，脚下踩着迷你六边形棋盘格底座，
+  头顶悬浮对战棋子星级小星星，{palette}，软糖质感 3D 渲染，
+  大眼睛小短手，圆滚滚软萌，柔光打光，居中构图，超精细细节。
+  纯色柔和背景，图标居中，无文字，无字母，无数字，无水印，无外发光。
 
 negative: >
-  低分辨率，低画质，模糊，噪点，过曝，色彩浑浊，构图混乱，文字，字母，数字，水印，
-  签名，多余装饰，变形，脏边，裁切，多个主体，透视错误，阴影过重
+  低分辨率，低画质，模糊，噪点，过曝，构图混乱，文字，字母，数字，水印，
+  签名，多余装饰，变形，恐怖，写实血腥，脏边，裁切，多个主体，透视错误
 
 palettes:
-  strawberry: 草莓粉与奶油白，彩色糖珠点缀
-  mint:       薄荷绿与奶白，巧克力豆点缀
-  vanilla:    香草黄与奶白，焦糖淋面点缀
-  blueberry:  蓝莓紫与奶白，银珠糖点缀
-  caramel:    焦糖棕与奶油白，彩虹糖点缀
-  sky:        天空蓝与奶白，云朵糖霜高光
+  gold:   香槟金与奶白，蓝色宝石点缀
+  arcane: 奥术蓝与奶白，水晶紫点缀
+  jade:   翡翠绿与奶白，金币点缀
+  arcane_purple: 奥术紫与奶白，星光粉点缀
+  ember:  热血红与奶白，金色纹章点缀
 
 icons:
   - id: wechat
     app: 微信
-    palette: mint
-    motif: 两块糖霜饼干对话气泡上下叠合，边缘奶油裱花，撒彩色糖珠
+    palette: jade
+    motif: 圆墩信使小鸽棋子叼着对话卷轴，头顶悬浮两颗小星星
   - id: qq
     app: QQ
-    palette: strawberry
-    motif: 蓝莓马卡龙做的圆胖小企鹅，夹心奶白，戴奶油蝴蝶结
+    palette: arcane
+    motif: 圆胖小企鹅战士举着迷你盾牌，盾面印爪印纹章
   - id: alipay
     app: 支付宝
-    palette: caramel
-    motif: 一枚巧克力金币，钱孔撒糖珠，旁边绕一圈彩虹糖
+    palette: gold
+    motif: 圆墩招财猫守卫坐在小金山上，怀里抱着发光金币
   - id: taobao
     app: 淘宝
-    palette: strawberry
-    motif: 姜饼购物袋，袋口探出一支螺旋棒棒糖，袋身糖霜印花
+    palette: ember
+    motif: 圆墩小商人推着装满宝箱的小推车，车上插着促销小旗
   - id: jd
     app: 京东
-    palette: vanilla
-    motif: 骨头形黄油饼干，奶油裱花包边，点缀草莓糖珠
+    palette: ember
+    motif: 圆墩小狗骑士举着长剑，剑柄缠着红色围巾
   - id: douyin
     app: 抖音
-    palette: blueberry
-    motif: 一枚音符棒棒糖，螺旋糖果纹路，音符尾巴撒银珠糖
+    palette: arcane_purple
+    motif: 舞台聚光灯下的偶像小猫，身边飞舞发光音符
   - id: kuaishou
     app: 快手
-    palette: caramel
-    motif: 华夫饼机身的小摄像机，镜头是巧克力豆，机顶草莓糖开关
+    palette: gold
+    motif: 圆墩摄影师小鸭举着老式摄影机，头顶补光灯
   - id: xiaohongshu
     app: 小红书
-    palette: strawberry
-    motif: 一本草莓糖霜封面的小册子，封面是奶油裱花爱心与彩色糖珠，旁边趴着一只吐舌小狗饼干
+    palette: arcane_purple
+    motif: 圆墩小书记官翻开攻略手册，手册发光悬浮
   - id: bilibili
     app: 哔哩哔哩
-    palette: mint
-    motif: 纸杯蛋糕做的小电视，奶油奶油霜屏幕里放着糖果，天线是两根拐杖糖
+    palette: arcane
+    motif: 圆角小电视棋子，屏幕里播放着迷你对战画面
   - id: weibo
     app: 微博
-    palette: strawberry
-    motif: 一只棒棒糖大眼睛，螺旋瞳孔，眼尾是奶油丝带信号波
+    palette: ember
+    motif: 圆墩传令官小鸭举着大喇叭，声波化作星星
   - id: baidu
     app: 百度
-    palette: sky
-    motif: 一枚熊掌形巧克力曲奇，趾垫是奶白巧克力豆，糖霜描边
+    palette: arcane
+    motif: 智者猫头鹰棋师戴着单片眼镜，爪边浮着水晶球
   - id: amap
     app: 高德地图
-    palette: mint
-    motif: 一枚薄荷糖罗盘，指针是拐杖糖，盘面刻彩虹糖方位点
+    palette: jade
+    motif: 圆墩探险家小狐狸展开发光地图，指南针悬浮
   - id: meituan
     app: 美团
-    palette: strawberry
-    motif: 马卡龙塔外卖盒，盒盖撒糖珠，热气化作奶油卷
+    palette: ember
+    motif: 圆墩小厨师棋子端着能量餐盘，餐盘冒着热气
   - id: dianping
     app: 大众点评
-    palette: caramel
-    motif: 八芒星星星糖，每根星芒都是不同口味的糖果，中心奶油圆片
+    palette: gold
+    motif: 美食评论家猫咪举着放大镜审视一颗星星糖果
   - id: ctrip
     app: 携程
-    palette: sky
-    motif: 华夫饼纸飞机，机翼撒糖珠，尾迹是一串迷你糖果
+    palette: arcane
+    motif: 圆墩旅行青蛙棋子背着行囊，头顶纸飞机环绕
   - id: rail12306
     app: 铁路 12306
-    palette: blueberry
-    motif: 甜甜圈小火车头，车窗是奶白糖霜，轨道是彩虹糖串
+    palette: arcane
+    motif: 圆墩小司机开着魔毯小火车，车头冒着星云烟
   - id: dingtalk
     app: 钉钉
-    palette: mint
-    motif: 奶油裱花羽翼，羽毛是薄荷叶形软糖，翼根一颗糖珠
+    palette: ember
+    motif: 圆墩号角官小狗吹响金色号角，号角飞出小闪电
   - id: tencentmeeting
     app: 腾讯会议
-    palette: vanilla
-    motif: 圆饼干摄像头，镜头是巧克力圆片，机顶插两面糖果小旗
+    palette: arcane
+    motif: 军师猫头鹰棋师围着水晶圆桌，桌上浮着全息地图
   - id: wps
     app: WPS
-    palette: caramel
-    motif: 焦糖色卷轴糖纸，纸边奶油裱花，旁边一支巧克力羽毛笔
+    palette: gold
+    motif: 学者小龙用尾巴卷着羽毛笔写战术卷轴
   - id: neteasemusic
     app: 网易云音乐
-    palette: blueberry
-    motif: 蓝莓巧克力黑胶唱片，唱片上撒糖珠，中心是奶白糖标
+    palette: arcane_purple
+    motif: 吟游诗人小鹿弹着竖琴，琴弦上站着发光音符
   - id: qqmusic
     app: QQ 音乐
-    palette: mint
-    motif: 薄荷糖玉璧包着音符，璧面奶油纹路，音符尾部挂铃铛糖
+    palette: jade
+    motif: 一枚音乐水晶悬浮在圆墩小熊掌心发光
   - id: iqiyi
     app: 爱奇艺
-    palette: caramel
-    motif: 方形水果挞做的小屏幕，挞面水果摆成播放键，挞边奶油花
+    palette: arcane_purple
+    motif: 观战小猫趴在水晶球上看球内迷你对战
   - id: tencentvideo
     app: 腾讯视频
-    palette: strawberry
-    motif: 糖果色播放三角，三角内部是奶油漩涡，外圈彩虹糖串
+    palette: ember
+    motif: 圆墩小龙抱着爆米花桶看水晶球对战直播
   - id: youku
     app: 优酷
-    palette: caramel
-    motif: 甜甜圈圆环，缺口处咬了一口，糖霜淋漓，撒彩虹糖
+    palette: gold
+    motif: 圆墩小狮子坐在VIP座椅上看魔镜播放画面
   - id: zhihu
     app: 知乎
-    palette: vanilla
-    motif: 灯泡造型的棒棒糖，灯丝是奶油纹路，底座是饼干
+    palette: arcane
+    motif: 贤者猫头鹰在古董石碑前沉思，石碑刻着问号纹章
   - id: toutiao
     app: 今日头条
-    palette: strawberry
-    motif: 一卷糖果色报纸糖纸，头版印奶油猫爪印，纸角卷起露出夹心
+    palette: ember
+    motif: 小记者飞鸟举着号外报纸俯冲降落，报纸印爪印头条
   - id: pinduoduo
     app: 拼多多
-    palette: strawberry
-    motif: 三块拼图软糖拼成花，软糖半透明果冻感，花心一颗糖珠
+    palette: ember
+    motif: 三只圆墩小胖墩叠罗汉，最上面举着金币
   - id: didi
     app: 滴滴出行
-    palette: mint
-    motif: 薄荷糖方向盘，一只奶油手套搭在盘上，中心巧克力圆片
+    palette: gold
+    motif: 圆墩小骑士骑乘迷你小马驹，马儿戴星星鞍具
   - id: honorofkings
     app: 王者荣耀
-    palette: caramel
-    motif: 姜饼盾牌与棒棒糖长剑交叉，盾面糖霜画王冠，剑柄缠彩虹糖
+    palette: ember
+    motif: 冠军圆墩小胖龙高举金色奖杯，奖杯撒出星星
   - id: yuanmeng
     app: 元梦之星
-    palette: blueberry
-    motif: 一颗大星星软糖躺在棉花糖云上，星星抱着月亮饼干
+    palette: arcane_purple
+    motif: 梦境圆墩小胖龙睡在弯月上，月亮挂满小星星

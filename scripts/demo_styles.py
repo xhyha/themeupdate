@@ -95,7 +95,10 @@ STYLES = {
 }
 
 
+from demo_styles_plush import EXTRA_PLUSH_STYLES
+
 STYLES.update(EXTRA_STYLES)
+STYLES.update(EXTRA_PLUSH_STYLES)
 
 
 def find(prompt, cls):

@@ -50,7 +50,7 @@ for st in $STAGES; do
     video)
       [ -f "$VIDEO_IMG" ] || { echo "缺少首帧 $VIDEO_IMG，跳过 video"; continue; }
       run video $PY scripts/batch_video.py --image "$VIDEO_IMG" \
-        --theme "$THEME_ID" --seed 42 --model 14b
+        --theme "$THEME_ID" --seed 42 --model "${VIDEO_MODEL:-5b}"
       RAW=$(ls -t /root/ComfyUI/output/video/*_00001_.mp4 | head -1)
       run video-post $PY scripts/postprocess_video.py --input "$RAW" \
         --output output/deliver/live_wallpaper --duration 18 --no-preview
