@@ -20,6 +20,15 @@ negative: >
   裁切，变形，恐怖，脏边，写实血腥
 
 elements:
+  - id: mole_normal
+    subject: 3D 可爱地鼠从洞口探头
+    detail: 圆滚滚深棕绒毛，粉鼻子闭眼微笑，两只小短爪扒在洞口边缘，奶油色肚皮
+  - id: mole_bonked
+    subject: 3D 被敲晕的可爱地鼠
+    detail: 眼睛是蚊香圈眩晕表情，头顶转着三颗小星星，舌头微吐，呆萌搞笑
+  - id: mole_happy
+    subject: 3D 开心庆祝的可爱地鼠
+    detail: 张嘴大笑举着两只小爪欢呼，头戴迷你金色小皇冠，肚皮奶油色
   - id: hammer_plush
     subject: 3D 毛绒木锤玩具
     detail: 圆滚滚的木锤，锤头是奶油色植绒质感带缝线纹理，锤柄是深棕色圆润木棍，锤头侧面印一颗金色星星

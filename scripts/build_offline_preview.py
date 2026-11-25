@@ -153,10 +153,10 @@ def main():
                         f'<span>{APPS[k]}</span></div>' for k in APPS)
     elts = "".join(f'<div><div class="elt"><img src="{U[f"el_{k}"]}"></div>'
                    f'<div class="eltname">{v}</div></div>' for k, v in ELTS.items())
-    card_ids0 = ["dragon_bronze", "dragon_silver", "dragon_gold"]
-    card_ids1 = ["trait_banner", "coin_gold", "item_potion"]
-    card_ids2 = ["arena_tall", "battle_tall", "rest_tall"]
-    card0_0 = U["card_dragon_bronze"]; card1_0 = U["card_trait_banner"]; card2_0 = U["card_arena_tall"]
+    card_ids0 = ["score_bronze", "score_silver", "score_gold"]
+    card_ids1 = ["mole_sleep", "mole_nurse", "item_hammer"]
+    card_ids2 = ["arena_tall", "battle_tall", "night_tall"]
+    card0_0 = U["card_score_bronze"]; card1_0 = U["card_mole_sleep"]; card2_0 = U["card_arena_tall"]
     card_gallery = "".join(
         f'<div><div class="elt"><img src="{U[f"card_{cid}"]}"></div>'
         f'<div class="eltname">{cid}</div></div>'
@@ -273,9 +273,9 @@ label{{display:flex;gap:8px;align-items:center;justify-content:center;margin-top
 t.addEventListener('change',()=>{{f.style.opacity=t.checked?1:0}});
 
 const cardSets={{
-  card0:["{card_dragon_bronze}","{card_dragon_silver}","{card_dragon_gold}"],
-  card1:["{card_trait_banner}","{card_coin_gold}","{card_item_potion}"],
-  card2:["{card_arena_tall}","{card_battle_tall}","{card_rest_tall}"}};
+  card0:["{card_score_bronze}","{card_score_silver}","{card_score_gold}"],
+  card1:["{card_mole_sleep}","{card_mole_nurse}","{card_item_hammer}"],
+  card2:["{card_arena_tall}","{card_battle_tall}","{card_night_tall}"]}};
 const idx={{card0:0,card1:0,card2:0}};
 for(const id of Object.keys(cardSets)){{
   const el=document.getElementById(id);

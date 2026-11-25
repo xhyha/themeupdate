@@ -614,7 +614,7 @@ def main():
     elt_dir = os.path.join(ASSETS, "elements")
     os.makedirs(elt_dir, exist_ok=True)
     for f in sorted(_g.glob(os.path.join(DELIVER, "elements", "*.png"))):
-        eid = os.path.basename(f).split("_00001_")[0]
+        eid = os.path.basename(f).replace(".png", "").split("_00001_")[0]
         shutil.copy2(f, os.path.join(elt_dir, eid + ".png"))
     cards_dir = os.path.join(ASSETS, "cards")
     os.makedirs(cards_dir, exist_ok=True)

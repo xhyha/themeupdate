@@ -20,6 +20,13 @@ palettes:
   sky:    天空蓝与奶白，白云点缀
   candy:  糖果粉与奶白，彩虹糖点缀
   night:  星夜蓝与暖黄，萤光点缀
+  arcane: 奥术蓝与奶白，水晶紫点缀
+  arcane_purple: 奥术紫与奶白，星光粉点缀
+  butter: 奶油黄与浅棕，焦糖点缀
+  ember:  热血红与奶白，金色纹章点缀
+  gold:   香槟金与奶白，蓝色宝石点缀
+  mint:   薄荷绿与奶白，巧克力豆点缀
+  vanilla: 香草黄与奶白，焦糖淋面
 
 icons:
   - id: wechat
