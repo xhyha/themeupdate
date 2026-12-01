@@ -184,43 +184,64 @@ layered_icon_spec:
   ab_test_note: "纯AI单层图标过审风险高, 必须产出分层素材"
 
 # ============================================================
-# 4. hwt 包目录结构（EMUI 兼容口径 + Theme Studio Pro 工程口径）
+# 4. 主题工程目录结构（Theme Studio Pro 导入用 · 唯一交付口径）
 # ============================================================
-hwt_structure:
-  description_xml:
-    path: description.xml
-    format: "XML (HwTheme)"
-    encoding: "UTF-8 with BOM"
+# ⚠ 自行压缩的 hwt 无法导入 Theme Studio Pro，最终打包一律由
+#   Theme Studio Pro 完成；AI 管线的职责是把工程目录与命名做对。
+# 目录名取自官方规范章节: icons / lock / home / aod / skins / preview
+theme_studio_project:
+  root: "output/theme_studio/<theme_id>/"
+  description_json:
+    path: description.json
+    fields: [title, title_en, author, version, target, style, icon_count]
   icons:
-    path: icons
-    format: "嵌套 ZIP（EMUI 兼容）; HarmonyOS 5.0+ 走 Theme Studio Pro 分层图标工程"
-    naming: "{harmonyos_package_name}.png"
-    size: "256×256 PNG（兼容口径）; 分层素材 512×512"
-  launcher:
-    path: com.huawei.android.launcher
-    format: "嵌套 ZIP"
-    contents: "theme.xml + res/drawable-xxhdpi/"
-  systemui:
-    path: com.android.systemui
-    format: "嵌套 ZIP"
-  unlock:
-    path: unlock/theme.xml
-    format: XML
-    styles: ["magazine", "simple"]
-  wallpaper:
-    path: wallpaper/
-    home_naming: "home_wallpaper_{N}.jpg (N=0,1,2...)"
-    lockscreen_naming: "lockscreen_{N}.jpg"
-    home_size: "2160×2160 JPG quality=92"
-    lockscreen_size: "1080×2340 JPG quality=92"
+    path: icons/
+    per_icon: "icons/{harmonyos_pkg}/foreground.png + background.png (512×512)"
+    third_party_template: "icons/background.png + foreground.png(全透明) + icon_mask.png(纯黑圆角, 黑区≥216×216)"
+    realtime: "icons/ic_deskclock_background.png + ic_deskclock_hour.png + ic_deskclock_second.png"
+    naming_rule: "目录名 = 官方鸿蒙包名(com.tencent.wechat); 包名未核实的候补以 app_id 命名目录"
+  lock:
+    path: lock/bj.png
+    note: 锁屏背景
+  home:
+    path: home/bj.png
+    note: 桌面背景(与预览图一致)
+  aod:
+    path: aod/bj.png
+    note: 熄屏显示(深色底+荧光元素)
+  skins:
+    notification: skins/notification/bj.png
+    control_center: skins/control_center/bj.png
+    play_control: skins/play_control/bj.png
+    volume: skins/volume/bj.png
+    folder: skins/folder/bj.png
+    earphone: skins/earphone/bj.png
+    charge: skins/charge/bj.png
+    note: "引擎素材以 XML 引用: <Image src=\"bj.png\" x=0 y=0 w=#w h=#h scaleType=fill/>"
   preview:
-    path: preview/
-    required:
-      - cover.jpg
-      - icon_small.jpg
-      - preview_icons_0.jpg
-      - preview_unlock_0.jpg
-      - preview_widget_0.jpg
+    cover: preview/cover.jpg
+    detail: preview/detail_0.jpg
+    video: preview/preview.mp4
+    note: 封面图/详情图/预览视频 三项均必做
+
+# 官方必做设计项与目录的对应
+mustdo_to_dir:
+  熄屏显示: aod/bj.png
+  锁屏: lock/bj.png
+  桌面: home/bj.png
+  图标93: "icons/{pkg}/foreground+background + 三方模板 + ic_deskclock_*"
+  控制中心: skins/control_center/bj.png
+  通知中心: skins/notification/bj.png
+  播控中心: skins/play_control/bj.png
+  音量条: skins/volume/bj.png
+  文件夹: skins/folder/bj.png
+  耳机弹窗: skins/earphone/bj.png
+  封面图: preview/cover.jpg
+  详情图: preview/detail_0.jpg
+  预览视频: preview/preview.mp4
+
+# 旧版 EMUI hwt 结构仅存档参考, 不再作为交付口径
+legacy_hwt_structure_note: "hwt 由 Theme Studio Pro 打包产出; EMUI 兼容包见 git 历史 cf52a4c"
 
 description_xml_example: |
   <?xml version="1.0" encoding="UTF-8"?>

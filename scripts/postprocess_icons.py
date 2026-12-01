@@ -31,10 +31,7 @@ from icon_manifest import all_icons
 
 def deliver_name(icon_id):
     """交付文件名: 母版 id -> 官方鸿蒙包名（未核实的保留 id）"""
-    name = icon_id
-    if name.endswith("_00001_"):
-        name = name[:-len("_00001_")]
-    name = name.rstrip("_")
+    name = icon_id.split("_0000")[0].rstrip("_")
     info = all_icons().get(name)
     if info and info[2] and info[1]:
         return info[1]
@@ -114,6 +111,15 @@ def main():
 
     files = sorted(glob.glob(os.path.join(args.input, "*.png")))
     files = [f for f in files if not os.path.basename(f).startswith(("_", "."))]
+    # 同名图标多版本时只保留最新(按 _0000N_ 序号)
+    latest = {}
+    for f in files:
+        base = os.path.splitext(os.path.basename(f))[0]
+        key = base.split("_0000")[0].rstrip("_")
+        prev = latest.get(key)
+        if prev is None or os.path.getmtime(f) > os.path.getmtime(prev):
+            latest[key] = f
+    files = sorted(latest.values())
     if not files:
         print(f"没有找到母版 PNG：{args.input}\n请先运行 scripts/batch_icons.py")
         return

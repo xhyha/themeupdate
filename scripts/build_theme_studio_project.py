@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+组装 Theme Studio Pro 可导入的主题工程目录（HarmonyOS 5.0+）。
+
+结构依据官方规范章节与引擎原文：
+  icons/   每个包名一组分层: foreground.png + background.png (512×512)
+           三方统一模板三件套: background.png / foreground.png / icon_mask.png
+           实时图标: ic_deskclock_background|hour|second.png
+  lock/    锁屏背景 bj.png
+  home/    桌面背景 bj.png
+  aod/     熄屏显示 bj.png
+  skins/   通知中心/控制中心/播控中心/音量条/文件夹/耳机弹窗/充电动效 各 bj.png
+  preview/ cover.jpg + detail_0.jpg + preview.mp4
+
+用法: python3 scripts/build_theme_studio_project.py
+"""
+import glob
+import json
+import os
+import shutil
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from icon_manifest import all_icons
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ICONS_1024 = os.path.join(ROOT, "output", "icons", "1024")
+SKIER_ASSETS = os.path.join(ROOT, "output", "theme_package", "assets_ski")
+HARMONY_ASSETS = os.path.join(ROOT, "output", "deliver", "harmonyos_assets")
+PROJECT = os.path.join(ROOT, "output", "theme_studio", "panda_ski")
+
+
+def corner_color(im, n=24):
+    w, h = im.size
+    patches = [im.crop((0, 0, n, n)), im.crop((w - n, 0, w, n)),
+               im.crop((0, h - n, n, h)), im.crop((w - n, h - n, w, h))]
+    px = np.concatenate([np.asarray(p).reshape(-1, 3) for p in patches], axis=0)
+    return tuple(int(v) for v in np.median(px, axis=0))
+
+
+def fg_from_bg(icon512, bg):
+    """前景层: 主体保留, 背景色像素置透明"""
+    arr = np.asarray(icon512.convert("RGBA")).astype(np.int16)
+    diff = np.abs(arr[:, :, :3] - np.array(bg, dtype=np.int16)).max(axis=2)
+    mask = diff > 20
+    arr[:, :, 3] = np.where(mask, arr[:, :, 3], 0)
+    # 背景层区域做羽化, 避免硬边
+    alpha = arr[:, :, 3].astype(np.float32)
+    alpha[alpha < 255] *= 0.85
+    arr[:, :, 3] = alpha.astype(np.uint8)
+    return Image.fromarray(arr.astype(np.uint8), "RGBA")
+
+
+def bg_layer(bg, size=512):
+    """背景层: 上下轻微渐变, 避免死板纯色"""
+    im = Image.new("RGB", (size, size))
+    d = ImageDraw.Draw(im)
+    top = tuple(min(255, v + 14) for v in bg)
+    bot = tuple(max(0, v - 14) for v in bg)
+    for y in range(size):
+        t = y / (size - 1)
+        d.line([(0, y), (size, y)],
+               fill=tuple(int(a + (b - a) * t) for a, b in zip(top, bot)))
+    return im
+
+
+def mask_layer(size=512):
+    """遮罩层: 纯黑圆角方块居中, 黑色外切矩形 400px ≥ 官方要求 216px"""
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    inset = 56  # 黑区外切 400×400 ≥ 216
+    d.rounded_rectangle([inset, inset, size - inset, size - inset],
+                        radius=96, fill=(0, 0, 0, 255))
+    return im
+
+
+def icon_master(icon_id):
+    """取该图标最新版本的母版(多批次生成时按修改时间)"""
+    hits = sorted(glob.glob(os.path.join(ICONS_1024, f"{icon_id}*.png")))
+    return max(hits, key=os.path.getmtime) if hits else None
+
+
+def build_icons():
+    out = os.path.join(PROJECT, "icons")
+    os.makedirs(out, exist_ok=True)
+    manifest = all_icons()
+    done, missing = 0, []
+    for icon_id, (_cn, pkg, confirmed, _cat) in manifest.items():
+        src = icon_master(icon_id)
+        if not src:
+            missing.append(icon_id)
+            continue
+        name = pkg if (confirmed and pkg) else icon_id
+        d512 = os.path.join(out, name)
+        os.makedirs(d512, exist_ok=True)
+        im = Image.open(src).convert("RGB").resize((512, 512), Image.LANCZOS)
+        bg = corner_color(im)
+        bg_layer(bg).save(os.path.join(d512, "background.png"), optimize=True)
+        fg_from_bg(im, bg).save(os.path.join(d512, "foreground.png"), optimize=True)
+        done += 1
+    if missing:
+        print(f"  [缺母版] {missing}")
+    print(f"  icons: {done} 组 foreground+background (512×512)")
+
+    # 三方统一模板三件套
+    bg_layer((247, 244, 238)).save(os.path.join(out, "background.png"), optimize=True)
+    Image.new("RGBA", (512, 512), (0, 0, 0, 0)).save(
+        os.path.join(out, "foreground.png"), optimize=True)
+    mask_layer().save(os.path.join(out, "icon_mask.png"), optimize=True)
+
+    # 实时时钟三层
+    rt = os.path.join(ROOT, "output", "deliver", "icons", "realtime")
+    for f in glob.glob(os.path.join(rt, "*.png")):
+        shutil.copy(f, out)
+    print("  icons: 三方模板三件套 + 实时时钟三层")
+
+
+def copy_skin(src_glob, dst_dir, label):
+    hits = sorted(glob.glob(os.path.join(HARMONY_ASSETS, src_glob)))
+    if not hits:
+        print(f"  [缺] {label}")
+        return
+    os.makedirs(os.path.join(PROJECT, dst_dir), exist_ok=True)
+    shutil.copy(hits[0], os.path.join(PROJECT, dst_dir, "bj.png"))
+    print(f"  {dst_dir}/bj.png")
+
+
+def build():
+    if os.path.isdir(PROJECT):
+        shutil.rmtree(PROJECT)
+    os.makedirs(PROJECT)
+
+    with open(os.path.join(PROJECT, "description.json"), "w", encoding="utf-8") as f:
+        json.dump({
+            "title": "熊猫滑雪",
+            "title_en": "PandaSki",
+            "author": "AI Theme Studio",
+            "version": "1.0.0",
+            "target": "HarmonyOS 5.0+",
+            "style": "雪境羊毛毡",
+            "icon_count": 93,
+        }, f, ensure_ascii=False, indent=2)
+
+    build_icons()
+
+    for dst, pattern, label in (
+        ("home/bj.png", "panda_wall_desktop*.png", None),
+        ("lock/bj.png", "panda_wall_mobile*.png", None),
+    ):
+        hits = sorted(glob.glob(os.path.join(SKIER_ASSETS, pattern)))
+        if hits:
+            os.makedirs(os.path.join(PROJECT, os.path.dirname(dst)), exist_ok=True)
+            shutil.copy(hits[0], os.path.join(PROJECT, dst))
+            print(f"  {dst}")
+        else:
+            print(f"  [缺] {dst}")
+
+    copy_skin("aod_display*.png", "aod", "熄屏显示")
+    copy_skin("notification_bg*.png", "skins/notification", "通知中心")
+    copy_skin("control_bg*.png", "skins/control_center", "控制中心")
+    copy_skin("earphone_popup*.png", "skins/earphone", "耳机弹窗")
+    copy_skin("charging_anim*.png", "skins/charge", "充电动效")
+
+    # 播控中心 / 音量条 / 文件夹: 用通知中心背景同风格替代位, 后续单独生成
+    notif = os.path.join(PROJECT, "skins", "notification", "bj.png")
+    for sub in ("play_control", "volume", "folder"):
+        if os.path.isfile(notif):
+            os.makedirs(os.path.join(PROJECT, "skins", sub), exist_ok=True)
+            shutil.copy(notif, os.path.join(PROJECT, "skins", sub, "bj.png"))
+
+    pv = os.path.join(PROJECT, "preview")
+    os.makedirs(pv, exist_ok=True)
+    wall = Image.open(glob.glob(os.path.join(SKIER_ASSETS, "panda_wall_desktop*.png"))[0])
+    cover = wall.copy()
+    cover.thumbnail((600, 840), Image.LANCZOS)
+    cover.convert("RGB").save(os.path.join(pv, "cover.jpg"), quality=90)
+    sheet = os.path.join(ROOT, "output", "icons", "contact_sheet.png")
+    if os.path.isfile(sheet):
+        shutil.copy(sheet, os.path.join(pv, "detail_0.jpg").replace(".jpg", "_tmp.png"))
+        Image.open(os.path.join(pv, "detail_0_tmp.png")).convert("RGB").save(
+            os.path.join(pv, "detail_0.jpg"), quality=90)
+        os.remove(os.path.join(pv, "detail_0_tmp.png"))
+    live = os.path.join(SKIER_ASSETS, "panda_ski_live.mp4")
+    if os.path.isfile(live):
+        shutil.copy(live, os.path.join(pv, "preview.mp4"))
+    print("  preview: cover.jpg + detail_0.jpg + preview.mp4")
+
+
+if __name__ == "__main__":
+    build()
+    total = sum(len(fs) for _, _, fs in os.walk(PROJECT))
+    print(f"\n工程根: {PROJECT}\n文件总数: {total}")
