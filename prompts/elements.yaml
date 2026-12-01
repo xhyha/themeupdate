@@ -20,6 +20,15 @@ negative: >
   裁切，变形，恐怖，脏边，写实血腥
 
 elements:
+  - id: panda_snowboard
+    subject: 3D 滑雪熊猫踩单板
+    detail: 侧身滑行姿态，粉色头盔护目镜围巾
+  - id: panda_skis
+    subject: 3D 滑雪熊猫踩双板
+    detail: 正面滑行姿态手持滑雪杖，粉头盔蓝护目镜
+  - id: panda_helmet
+    subject: 3D 熊猫滑雪头盔特写
+    detail: 粉色圆滚滚头盔蓝色护目镜围巾围脖圆眼睛
   - id: mole_normal
     subject: 3D 可爱地鼠从洞口探头
     detail: 圆滚滚深棕绒毛，粉鼻子闭眼微笑，两只小短爪扒在洞口边缘，奶油色肚皮
