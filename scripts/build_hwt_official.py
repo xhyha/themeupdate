@@ -29,8 +29,8 @@ OUT = os.path.join(ROOT, "output", "theme_package")
 FONT_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 FONT_REG = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 
-TITLE = "锤锤乐"
-TITLE_CN = "锤锤乐 · 萌地鼠打地鼠"
+TITLE = "PandaSki"
+TITLE_CN = "熊猫滑雪 · 雪境羊毛毡"
 AUTHOR = "ComfyUI 主题工坊"
 
 # 鸿蒙 5.0+ 必做图标清单（93 = 官方39 + 三方54）
@@ -75,7 +75,7 @@ UNLOCK_XML = """<?xml version="1.0" encoding="utf-8"?>
 def icon_path(app):
     """定位图标文件; 未生成的图标用第一个可用图标占位, 保证打包不中断"""
     import glob
-    hits = sorted(glob.glob(os.path.join(DELIVER, "icons", "256", f"{app}_*.png")))
+    hits = sorted(glob.glob(os.path.join(DELIVER, "icons", "256", f"{app}*.png")))
     if hits:
         return hits[0]
     fallback = sorted(glob.glob(os.path.join(DELIVER, "icons", "256", "*.png")))
@@ -89,15 +89,22 @@ def font(size, bold=True):
     return ImageFont.truetype(FONT_BOLD if bold else FONT_REG, size)
 
 
+SKI_ASSETS = os.path.join(ROOT, "output", "theme_package", "assets_ski")
+
+
 def wall_desktop():
-    hits = [h for h in glob.glob(os.path.join(DELIVER, "wallpapers",
-                                              "meadow_day_desktop_*.jpg"))]
+    hits = [h for h in glob.glob(os.path.join(SKI_ASSETS, "panda_wall_desktop*.png"))]
+    if not hits:
+        hits = [h for h in glob.glob(os.path.join(DELIVER, "wallpapers",
+                                                  "meadow_day_desktop_*.jpg"))]
     return Image.open(hits[0]).convert("RGB")
 
 
 def wall_lock():
-    hits = [h for h in glob.glob(os.path.join(DELIVER, "wallpapers",
-                                              "meadow_day_mobile_*.jpg"))]
+    hits = [h for h in glob.glob(os.path.join(SKI_ASSETS, "panda_wall_mobile*.png"))]
+    if not hits:
+        hits = [h for h in glob.glob(os.path.join(DELIVER, "wallpapers",
+                                                  "meadow_day_mobile_*.jpg"))]
     return Image.open(hits[0]).convert("RGB")
 
 
