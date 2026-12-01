@@ -1,0 +1,245 @@
+meta:
+  name: themeskill-huawei-harmonyos
+  version: "2.0"
+  target: "HarmonyOS 5.0+ / 6.0 / 7.0"
+  tool: "Theme Studio Pro (web) / Theme Studio (desktop)"
+  spec_url: "developer.huawei.com/consumer/cn/doc/content/themes-specification-next6"
+
+hwt_structure:
+  description_xml:
+    path: description.xml
+    format: "XML (HwTheme)"
+    encoding: "UTF-8 with BOM"
+  icons:
+    path: icons
+    format: "嵌套 ZIP"
+    naming: "{android_package_name}.png"
+    size: "256×256 PNG"
+  launcher:
+    path: com.huawei.android.launcher
+    format: "嵌套 ZIP"
+    contents: "theme.xml + res/drawable-xxhdpi/"
+  systemui:
+    path: com.android.systemui
+    format: "嵌套 ZIP"
+  unlock:
+    path: unlock/theme.xml
+    format: XML
+    styles: ["magazine", "simple"]
+  wallpaper:
+    path: wallpaper/
+    home_naming: "home_wallpaper_{N}.jpg (N=0,1,2...)"
+    lockscreen_naming: "lockscreen_{N}.jpg"
+    home_size: "2160×2160 JPG quality=92"
+    lockscreen_size: "1080×2340 JPG quality=92"
+  preview:
+    path: preview/
+    required:
+      - cover.jpg
+      - icon_small.jpg
+      - preview_icons_0.jpg
+      - preview_unlock_0.jpg
+      - preview_widget_0.jpg
+
+description_xml_example: |
+  <?xml version="1.0" encoding="UTF-8"?>
+  <HwTheme>
+      <title>WhackAMole</title>
+      <title-cn>锤锤乐·打地鼠</title-cn>
+      <author>AI Theme Studio</author>
+      <designer>AI Theme Studio</designer>
+      <screen>FHD</screen>
+      <version>5.0.5</version>
+      <formatType>2</formatType>
+      <font>Default</font>
+      <font-cn>默认</font-cn>
+  </HwTheme>
+
+checklist_harmonyos_5:
+  required:
+    - 预览图（cover.jpg + preview_*.jpg）
+    - 预览视频（MP4 与实际效果一致）
+    - 熄屏显示 AOD（深色背景 + 荧光元素）
+    - 锁屏（含背景音乐音效开关按钮）
+    - 桌面壁纸（与预览图完全一致）
+    - 图标（93个：官方39 + 三方54）
+    - 通知中心换肤
+    - 控制中心换肤
+    - 耳机弹窗换肤
+
+checklist_harmonyos_6:
+  additional:
+    - 充电动效换肤
+    - 情绪感知功能
+
+checklist_harmonyos_7:
+  additional:
+    - 3D实时渲染（360°景深）
+    - 可交互桌面（滑动/双击触发）
+    - AIGC个性化主题
+    - AI造字
+    - 场景感知（影视/游戏/生活/美食/出行五场景）
+    - 全局沉浸空间
+
+review_rules:
+  visual:
+    - 图形图像流畅无卡顿
+    - 锁屏图片动画清晰流畅
+    - 人脸解锁图标动画正常
+  desktop:
+    - 壁纸与预览图完全一致
+    - 动态壁纸不得无限循环（功耗）
+  icons:
+    - 动态图标与实际情况一致
+    - 日历时钟静态图标无误导数字
+    - 图标尺寸统一
+    - 不同应用图标不得重复
+    - 系统图标必须重新绘制
+    - 畅连玩机技巧华为商城华为视频保留官方中心元素
+    - 小艺App图标严禁透明
+  brand:
+    - 禁止恶意篡改第三方应用图标
+  year:
+    - 年份设计元素版权截止该年12月31日
+  foldable:
+    - 折叠态展开态横竖屏三态检查
+
+icon_spec:
+  size: 256x256 PNG
+  naming: "{android_package_name}.png"
+  formatType_for_icon_theme: 2
+  forbidden:
+    - 透明图标
+    - 模糊图标
+    - 重复图标
+    - 大小不一
+    - 恶意篡改三方图标
+    - 刷子形状倒置
+
+anti_ai_guide:
+  insight: "去掉超精细/8K/完美对称，加入手工工艺词汇，从源头消解AI感"
+  remove_keywords:
+    - 超精细
+    - 8K
+    - 最佳质量
+    - 完美对称
+    - 高清
+    - 细节丰富
+  add_keywords:
+    - 手工针毡质感细微针脚
+    - 纤维走向自然不一
+    - 形态略不对称带手作温度
+    - 柔和窗光浅景深
+    - 亚麻布纹理背景
+    - 颜色温柔低饱和
+    - 边缘微微起毡
+    - 细微的不完美感
+  material_presets:
+    felt_needle: 羊毛毡针毡，毡面细密纤维，手作温度
+    clay_pottery: 陶土手作，指纹与修坯痕迹，哑光微釉
+    watercolor: 水彩晕染，水痕边缘，纸张纹理
+    embroidery: 刺绣织物，丝线纹理，布面底色
+    wood_carving: 木雕质感，木纹走向，手工雕刻痕迹
+  ab_test_result: |
+    A/B 对照结论：B（羊毛毡针毡手作）显著优于 A（软糖3D/超精细/完美对称）
+    B组：毡面纤维纹理、自然色、手工感 → 不像AI
+    A组：光滑塑料、高饱和、无瑕 → 一眼AI
+    结论：切换至羊毛毡手作风格
+
+official_icons_39:
+  system:
+    - 设置
+    - Wi-Fi
+    - 蓝牙
+    - 飞行模式
+    - 移动网络
+    - 个人热点
+    - 显示与亮度
+    - 声音与振动
+    - 免打扰
+    - 电池
+    - 存储
+    - 安全
+    - 隐私
+    - 定位服务
+    - 应用管理
+    - 通知管理
+    - 勿扰模式
+    - 智慧助手
+    - 无障碍
+    - 关于手机
+    - 系统更新
+    - 华为账号
+    - 双卡管理
+    - NFC
+    - 畅连
+    - 玩机技巧
+    - 华为商城
+    - 华为视频
+    - 华为音乐
+    - 华为阅读
+    - 运动与健康
+    - 智慧生活
+    - 文件管理
+    - 图库
+    - 时钟
+    - 天气
+    - 一键优化
+    - 实用工具
+    - 计算器
+
+third_party_icons_54:
+  packages:
+    - com.tencent.mm
+    - com.tencent.mobileqq
+    - com.eg.android.AlipayGphone
+    - com.taobao.taobao
+    - com.jingdong.app.mall
+    - com.ss.android.ugc.aweme
+    - com.smile.gifmaker
+    - com.xingin.xhs
+    - tv.danmaku.bili
+    - com.sina.weibo
+    - com.baidu.searchbox
+    - com.autonavi.minimap
+    - com.sankuai.meituan
+    - com.dianping.v1
+    - ctrip.android.view
+    - com.MobileTicket
+    - com.alibaba.android.rimet
+    - com.larksuite.suite
+    - com.tencent.wework
+    - cn.wps.moffice_eng
+    - com.netease.cloudmusic
+    - com.tencent.qqmusic
+    - com.qiyi.video
+    - com.tencent.qqlive
+    - com.youku.phone
+    - com.hunantv.imgo.activity
+    - com.zhihu.android
+    - com.xingin.xhs
+    - com.ss.android.article.news
+    - com.xunmeng.pinduoduo
+    - com.sdu.didi.psnger
+    - com.sankuai.meituan.takeoutnew
+    - me.ele
+    - com.box.android
+    - com.amazon.mShop.android.shopping
+    - com.tencent.tmgp.sgame
+    - com.tencent.tmgp.pubgmhd
+    - com.tencent.tmgp.yuanmengzx
+    - com.netease.party
+    - com.miHoYo.GenshinImpact
+    - com.taobao.lite
+    - com.lianjia.beike
+    - com.anjuke.android.app
+    - com.homelink.lianjia
+    - com.wuba
+    - com.ganji.android
+    - com.suning.mobile.ebuy
+    - com.achievo.vipshop
+    - com.netease.newsreader.activity
+    - com.ifeng.news2
+    - com.baidu.baijia
+    - com.qihoo.browser
+    - com.sogou.activity.source
