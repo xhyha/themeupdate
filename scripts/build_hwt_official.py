@@ -211,7 +211,7 @@ def main():
         #   包名已核实 → {harmonyos_pkg}.png
         #   包名待核实 → {icon_id}.png 占位（Theme Studio 核对后重打包）
         for app, (name_cn, pkgname, confirmed, _cat) in MANIFEST.items():
-            arcname = pkgname if (confirmed and pkgname) else f"{app}.png"
+            arcname = f"{pkgname}.png" if (confirmed and pkgname) else f"{app}.png"
             z.write(icon_path(app), arcname)
         # 实时时钟三层（官方必做39的一部分）
         rt_dir = os.path.join(DELIVER, "icons", "realtime")
