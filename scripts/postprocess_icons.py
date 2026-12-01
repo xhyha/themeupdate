@@ -19,11 +19,26 @@ import argparse
 import glob
 import json
 import os
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from icon_manifest import all_icons
+
+
+def deliver_name(icon_id):
+    """交付文件名: 母版 id -> 官方鸿蒙包名（未核实的保留 id）"""
+    name = icon_id
+    if name.endswith("_00001_"):
+        name = name[:-len("_00001_")]
+    name = name.rstrip("_")
+    info = all_icons().get(name)
+    if info and info[2] and info[1]:
+        return info[1]
+    return name
 
 
 def corner_color(im, n=24):
@@ -119,10 +134,11 @@ def main():
         sq.save(os.path.join(out1024, name + ".png"), optimize=True)
 
         icon = sq.resize((256, 256), Image.LANCZOS)
-        icon.save(os.path.join(out256, name + ".png"), optimize=True)
+        out256_name = deliver_name(name)
+        icon.save(os.path.join(out256, out256_name + ".png"), optimize=True)
         thumbs.append(icon)
 
-        entry = {"id": name, "source": f, "bg": bg}
+        entry = {"id": name, "file": out256_name + ".png", "source": f, "bg": bg}
         if not args.no_layered:
             bgim = bg_layer(bg, 256)
             fgim = fg_layer(icon, bg)
@@ -130,7 +146,7 @@ def main():
             fgim.save(os.path.join(outlayer, name + "_fg.png"), optimize=True)
             entry["layered"] = [name + "_fg.png", name + "_bg.png"]
         manifest.append(entry)
-        print(f"  {name}: 256×256  bg={bg}")
+        print(f"  {name} -> {out256_name}.png  bg={bg}")
 
     # 总览图
     cols = args.sheet_cols

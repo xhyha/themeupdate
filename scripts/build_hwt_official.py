@@ -73,11 +73,17 @@ UNLOCK_XML = """<?xml version="1.0" encoding="utf-8"?>
 
 
 def icon_path(app):
-    """定位图标文件; 未生成的图标用第一个可用图标占位, 保证打包不中断"""
+    """定位图标文件: 优先官方包名命名, 兜底 app_id 命名; 都没有则占位"""
     import glob
-    hits = sorted(glob.glob(os.path.join(DELIVER, "icons", "256", f"{app}*.png")))
-    if hits:
-        return hits[0]
+    info = MANIFEST.get(app)
+    patterns = []
+    if info and info[2] and info[1]:
+        patterns.append(f"{info[1]}.png")
+    patterns.append(f"{app}*.png")
+    for pat in patterns:
+        hits = sorted(glob.glob(os.path.join(DELIVER, "icons", "256", pat)))
+        if hits:
+            return hits[0]
     fallback = sorted(glob.glob(os.path.join(DELIVER, "icons", "256", "*.png")))
     if fallback:
         print(f"  [占位] {app} 未生成, 用 {os.path.basename(fallback[0])} 占位")
