@@ -1,10 +1,191 @@
+# ============================================================
+# ThemeSkill · 华为鸿蒙主题制作技能库
+# ============================================================
+# 基于 HarmonyOS 5.0/6.0/7.0 官方审核规范 + Theme Studio Pro 工具流程
+# 来源: developer.huawei.com 官方文档
+#   - HarmonyOS 5.0主题设计指导及规范 (themes-specification-next-0000002371431700)
+#   - HarmonyOS 5.0升级6.0指导 (themes-specification-next6-0000002531251229)
+#   - HarmonyOS 5.0主题测试审核规范 (harmonyos5-theme-test-0000002318301165)
+#   - 鸿蒙电脑主题设计指导及规范 (harmony_pc-0000002817965681)
+#
+# 用途: AI 生成素材 → 按此规范组织 → 打包 → 真机验证
+# 版本规则: 新旧版本规范冲突时, 以新版本描述为准
+# ============================================================
+
 meta:
   name: themeskill-huawei-harmonyos
-  version: "2.0"
+  version: "3.0"
   target: "HarmonyOS 5.0+ / 6.0 / 7.0"
   tool: "Theme Studio Pro (web) / Theme Studio (desktop)"
-  spec_url: "developer.huawei.com/consumer/cn/doc/content/themes-specification-next6"
+  spec_urls:
+    - "developer.huawei.com/consumer/cn/doc/content/themes-specification-next-0000002371431700"
+    - "developer.huawei.com/consumer/cn/doc/content/themes-specification-next6-0000002531251229"
+    - "developer.huawei.com/consumer/cn/doc/content/harmonyos5-theme-test-0000002318301165"
 
+# ============================================================
+# 0. 必做设计项总计（HarmonyOS 5.0 官方快速指引表·原文）
+# ============================================================
+must_do_items_v5:
+  熄屏显示: 必做
+  锁屏: 必做
+  桌面: 必做
+  图标: "必做（93个 = 官方39 + 三方54）"
+  应用_控制中心: 必做
+  应用_通知中心: 必做
+  应用_播控中心: 必做
+  应用_音量条: 必做
+  应用_文件夹: 必做
+  应用_耳机弹窗: 必做
+  预览_封面图: 必做
+  预览_详情图: 必做
+  预览_预览视频: 必做
+
+must_do_items_v6_extra:
+  - 充电动效换肤
+  - 图标数量增至96个（93+3，新增项以Theme Studio内置清单为准）
+
+# ============================================================
+# 1. 官方系统图标（必做39个）—— 已从官方文档全量核实
+# ============================================================
+# 口径: 36个静态图标 + 3件实时时钟图层 = 39
+# 审核规则: 系统图标必须重新绘制；畅连/玩机技巧/华为商城/华为视频等
+#          需保留官方中心识别元素；小艺图标严禁透明
+official_icons_static_36:
+  - { name: 智慧生活,   pkg: com.huawei.hmos.ailife }
+  - { name: 浏览器,     pkg: com.huawei.hmos.browser }
+  - { name: 计算器,     pkg: com.huawei.hmos.calculator }
+  - { name: 日历,       pkg: com.huawei.hmos.calendar }
+  - { name: 相机,       pkg: com.huawei.hmos.camera }
+  - { name: 时钟,       pkg: com.huawei.hmos.clock }
+  - { name: 云空间,     pkg: com.huawei.hmos.clouddrive }
+  - { name: 手机克隆,   pkg: com.huawei.hmos.dataclone }
+  - { name: 电子邮件,   pkg: com.huawei.hmos.email }
+  - { name: 文件管理,   pkg: com.huawei.hmos.files }
+  - { name: 查找设备,   pkg: com.huawei.hmos.finddevice }
+  - { name: 运动健康,   pkg: com.huawei.hmos.health }
+  - { name: 天际通,     pkg: com.huawei.hmos.hiskytone }
+  - { name: 畅连,       pkg: com.huawei.hmos.meetime }
+  - { name: 备忘录,     pkg: com.huawei.hmos.notepad }
+  - { name: 图库,       pkg: com.huawei.hmos.photos }
+  - { name: 遥控器,     pkg: com.huawei.hmos.remotecontroller }
+  - { name: 录音机,     pkg: com.huawei.hmos.soundrecorder }
+  - { name: 设置,       pkg: com.huawei.hmos.settings }
+  - { name: SIM工具,    pkg: com.huawei.hmos.simtoolkits }
+  - { name: 玩机技巧,   pkg: com.huawei.hmos.tips }
+  - { name: 华为商城,   pkg: com.huawei.hmos.vmall }
+  - { name: 华为钱包,   pkg: com.huawei.hmos.wallet }
+  - { name: 应用市场,   pkg: com.huawei.hmsapp.appgallery }
+  - { name: 华为阅读,   pkg: com.huawei.hmsapp.books }
+  - { name: 指南针,     pkg: com.huawei.hmsapp.compass }
+  - { name: 游戏中心,   pkg: com.huawei.hmsapp.gamecenter }
+  - { name: 华为视频,   pkg: com.huawei.hmsapp.himovie }
+  - { name: 小游戏,     pkg: com.huawei.hmsapp.litegames }
+  - { name: 音乐,       pkg: com.huawei.hmsapp.music }
+  - { name: 主题,       pkg: com.huawei.hmsapp.thememanager }
+  - { name: 天气,       pkg: com.huawei.hmsapp.totemweather }
+  - { name: 我的华为,   pkg: com.huawei.hmos.myhuawei }
+  - { name: 电话,       pkg: com.ohos.contacts }
+  - { name: 信息,       pkg: com.ohos.mms }
+  - { name: 联系人,     pkg: com.ohos.contacts.EntryAbility }
+
+official_icons_realtime_3:
+  # 实时图标（时钟, 官方文档原文: 包名 com.huawei.hmos.calendar, 三层文件）
+  app: 时钟
+  pkg: com.huawei.hmos.calendar
+  files:
+    - { layer: 背景, file: ic_deskclock_background.png }
+    - { layer: 时针, file: ic_deskclock_hour.png }
+    - { layer: 秒针, file: ic_deskclock_second.png }
+  note: "与静态时钟(com.huawei.hmos.clock)并存; 文档原文如此"
+
+# ============================================================
+# 2. 三方图标（必做54个）
+# ============================================================
+# ⚠ 鸿蒙原生包名 ≠ Android 包名（如微信是 com.tencent.wechat 不是 com.tencent.mm）
+# confirmed=true 表示直接摘自官方文档表4; false 表示候补推测, 包名需在
+# Theme Studio Pro 图标选择器里核对后再绑定
+third_party_icons_54:
+  confirmed_29:
+    - { name: 微信,         pkg: com.tencent.wechat,                 confirmed: true }
+    - { name: QQ,           pkg: com.tencent.mqq,                    confirmed: true }
+    - { name: 支付宝,       pkg: com.alipay.mobile.client,           confirmed: true }
+    - { name: 抖音,         pkg: com.ss.hm.ugc.aweme,                confirmed: true }
+    - { name: 快手,         pkg: com.kuaishou.hmapp,                 confirmed: true }
+    - { name: QQ浏览器,     pkg: com.tencent.mtthm,                  confirmed: true }
+    - { name: QQ音乐,       pkg: com.tencent.hm.qqmusic,             confirmed: true }
+    - { name: 淘宝,         pkg: com.taobao.taobao4hmos,             confirmed: true }
+    - { name: 拼多多,       pkg: com.xunmeng.pinduoduo.hos,          confirmed: true }
+    - { name: 京东,         pkg: com.jd.hm.mall,                     confirmed: true }
+    - { name: 百度,         pkg: com.baidu.baiduapp,                 confirmed: true }
+    - { name: 百度地图,     pkg: com.baidu.hmmap,                    confirmed: true }
+    - { name: 高德地图,     pkg: com.amap.hmapp,                     confirmed: true }
+    - { name: 美团,         pkg: com.sankuai.hmeituan,               confirmed: true }
+    - { name: 微博,         pkg: com.sina.weibo.stage,               confirmed: true }
+    - { name: 哔哩哔哩,     pkg: yylx.danmaku.bili,                  confirmed: true }
+    - { name: 今日头条,     pkg: com.ss.hm.article.news,             confirmed: true }
+    - { name: 西瓜视频,     pkg: com.ss.hm.article.video,            confirmed: true }
+    - { name: 小红书,       pkg: com.xingin.xhs_hos,                 confirmed: true }
+    - { name: 腾讯视频,     pkg: com.tencent.videohm,                confirmed: true }
+    - { name: 爱奇艺,       pkg: com.qiyi.video.hmy,                 confirmed: true }
+    - { name: 优酷视频,     pkg: com.youku.next,                     confirmed: true }
+    - { name: 酷狗音乐,     pkg: com.kugou.hmmusic,                  confirmed: true }
+    - { name: 钉钉,         pkg: com.dingtalk.hmos,                  confirmed: true }
+    - { name: 番茄免费小说, pkg: com.dragon.read.next,               confirmed: true }
+    - { name: WPS移动版,    pkg: cn.wps.mobileoffice.hap,            confirmed: true }
+    - { name: 中国工商银行, pkg: com.icbc.harmonyclient,             confirmed: true }
+    - { name: 中国建设银行, pkg: com.ccb.mobilebank.hm,              confirmed: true }
+    - { name: 中国农业银行, pkg: com.bankabc.openharmonyapp.release, confirmed: true }
+  pending_25:   # 候补名单（凑足54; 包名待 Theme Studio 内置清单核对）
+    - { name: 网易云音乐, confirmed: false }
+    - { name: 中国银行,   confirmed: false }
+    - { name: 招商银行,   confirmed: false }
+    - { name: 交通银行,   confirmed: false }
+    - { name: 邮储银行,   confirmed: false }
+    - { name: 云闪付,     confirmed: false }
+    - { name: 携程旅行,   confirmed: false }
+    - { name: 铁路12306,  confirmed: false }
+    - { name: 滴滴出行,   confirmed: false }
+    - { name: 饿了么,     confirmed: false }
+    - { name: 大众点评,   confirmed: false }
+    - { name: 美团外卖,   confirmed: false }
+    - { name: 58同城,     confirmed: false }
+    - { name: 闲鱼,       confirmed: false }
+    - { name: 苏宁易购,   confirmed: false }
+    - { name: 唯品会,     confirmed: false }
+    - { name: 得物,       confirmed: false }
+    - { name: 百度网盘,   confirmed: false }
+    - { name: 腾讯会议,   confirmed: false }
+    - { name: 飞书,       confirmed: false }
+    - { name: 网易新闻,   confirmed: false }
+    - { name: 腾讯新闻,   confirmed: false }
+    - { name: UC浏览器,   confirmed: false }
+    - { name: 剪映,       confirmed: false }
+    - { name: 美图秀秀,   confirmed: false }
+
+# ============================================================
+# 3. 分层图标规格（HarmonyOS 5.0 官方要求·重要变更）
+# ============================================================
+layered_icon_spec:
+  system_icons:
+    foreground: "PNG, 每个系统图标必须重新绘制"
+    background: "WEBP/PNG"
+    note: "系统图标也需分层素材; 保留畅连/玩机技巧/华为商城/华为视频官方中心识别元素"
+  third_party_template:   # 三方图标·资源模板三件套（让所有三方图标风格统一）
+    background_png:
+      desc: 背景层, 系统调取后置于三方应用图标下方
+      size: 512x512
+    foreground_png:
+      desc: "前景层, 罩在三方应用图标最上层(做旧划痕/阴影过渡等效果); 不需要则做成全透明"
+      size: 512x512
+      format: PNG
+    icon_mask_png:
+      desc: "遮罩层, 图像区域必须纯黑像素, 三方图标只显示黑色范围"
+      size: "512x512, 黑色像素外切矩形≥216×216"
+  ab_test_note: "纯AI单层图标过审风险高, 必须产出分层素材"
+
+# ============================================================
+# 4. hwt 包目录结构（EMUI 兼容口径 + Theme Studio Pro 工程口径）
+# ============================================================
 hwt_structure:
   description_xml:
     path: description.xml
@@ -12,9 +193,9 @@ hwt_structure:
     encoding: "UTF-8 with BOM"
   icons:
     path: icons
-    format: "嵌套 ZIP"
-    naming: "{android_package_name}.png"
-    size: "256×256 PNG"
+    format: "嵌套 ZIP（EMUI 兼容）; HarmonyOS 5.0+ 走 Theme Studio Pro 分层图标工程"
+    naming: "{harmonyos_package_name}.png"
+    size: "256×256 PNG（兼容口径）; 分层素材 512×512"
   launcher:
     path: com.huawei.android.launcher
     format: "嵌套 ZIP"
@@ -44,8 +225,8 @@ hwt_structure:
 description_xml_example: |
   <?xml version="1.0" encoding="UTF-8"?>
   <HwTheme>
-      <title>WhackAMole</title>
-      <title-cn>锤锤乐·打地鼠</title-cn>
+      <title>PandaSki</title>
+      <title-cn>熊猫滑雪</title-cn>
       <author>AI Theme Studio</author>
       <designer>AI Theme Studio</designer>
       <screen>FHD</screen>
@@ -55,67 +236,38 @@ description_xml_example: |
       <font-cn>默认</font-cn>
   </HwTheme>
 
-checklist_harmonyos_5:
-  required:
-    - 预览图（cover.jpg + preview_*.jpg）
-    - 预览视频（MP4 与实际效果一致）
-    - 熄屏显示 AOD（深色背景 + 荧光元素）
-    - 锁屏（含背景音乐音效开关按钮）
-    - 桌面壁纸（与预览图完全一致）
-    - 图标（93个：官方39 + 三方54）
-    - 通知中心换肤
-    - 控制中心换肤
-    - 耳机弹窗换肤
-
-checklist_harmonyos_6:
-  additional:
-    - 充电动效换肤
-    - 情绪感知功能
-
-checklist_harmonyos_7:
-  additional:
-    - 3D实时渲染（360°景深）
-    - 可交互桌面（滑动/双击触发）
-    - AIGC个性化主题
-    - AI造字
-    - 场景感知（影视/游戏/生活/美食/出行五场景）
-    - 全局沉浸空间
-
+# ============================================================
+# 5. 官方审核规范要点
+# ============================================================
 review_rules:
   visual:
     - 图形图像流畅无卡顿
     - 锁屏图片动画清晰流畅
-    - 人脸解锁图标动画正常
+    - 人脸解锁显示解锁图标且动画正常
+    - 锁屏双指捏合切换主题响应正常, 不得黑屏
   desktop:
-    - 壁纸与预览图完全一致
-    - 动态壁纸不得无限循环（功耗）
+    - 桌面壁纸与预览图完全一致
+    - 动态壁纸不得无限循环播放（功耗）
   icons:
     - 动态图标与实际情况一致
-    - 日历时钟静态图标无误导数字
-    - 图标尺寸统一
+    - 日历/时钟静态图标无误导数字
+    - 各图标尺寸统一
     - 不同应用图标不得重复
+    - 文件夹内图标不超边框
     - 系统图标必须重新绘制
-    - 畅连玩机技巧华为商城华为视频保留官方中心元素
+    - 畅连/玩机技巧/华为商城/华为视频保留官方中心元素
     - 小艺App图标严禁透明
   brand:
     - 禁止恶意篡改第三方应用图标
   year:
     - 年份设计元素版权截止该年12月31日
   foldable:
-    - 折叠态展开态横竖屏三态检查
+    - 折叠态/展开态横屏/展开态竖屏三态检查
+    - 锁屏与桌面功能正常
 
-icon_spec:
-  size: 256x256 PNG
-  naming: "{android_package_name}.png"
-  formatType_for_icon_theme: 2
-  forbidden:
-    - 透明图标
-    - 模糊图标
-    - 重复图标
-    - 大小不一
-    - 恶意篡改三方图标
-    - 刷子形状倒置
-
+# ============================================================
+# 6. 反 AI 味美学指南
+# ============================================================
 anti_ai_guide:
   insight: "去掉超精细/8K/完美对称，加入手工工艺词汇，从源头消解AI感"
   remove_keywords:
@@ -145,101 +297,3 @@ anti_ai_guide:
     B组：毡面纤维纹理、自然色、手工感 → 不像AI
     A组：光滑塑料、高饱和、无瑕 → 一眼AI
     结论：切换至羊毛毡手作风格
-
-official_icons_39:
-  system:
-    - 设置
-    - Wi-Fi
-    - 蓝牙
-    - 飞行模式
-    - 移动网络
-    - 个人热点
-    - 显示与亮度
-    - 声音与振动
-    - 免打扰
-    - 电池
-    - 存储
-    - 安全
-    - 隐私
-    - 定位服务
-    - 应用管理
-    - 通知管理
-    - 勿扰模式
-    - 智慧助手
-    - 无障碍
-    - 关于手机
-    - 系统更新
-    - 华为账号
-    - 双卡管理
-    - NFC
-    - 畅连
-    - 玩机技巧
-    - 华为商城
-    - 华为视频
-    - 华为音乐
-    - 华为阅读
-    - 运动与健康
-    - 智慧生活
-    - 文件管理
-    - 图库
-    - 时钟
-    - 天气
-    - 一键优化
-    - 实用工具
-    - 计算器
-
-third_party_icons_54:
-  packages:
-    - com.tencent.mm
-    - com.tencent.mobileqq
-    - com.eg.android.AlipayGphone
-    - com.taobao.taobao
-    - com.jingdong.app.mall
-    - com.ss.android.ugc.aweme
-    - com.smile.gifmaker
-    - com.xingin.xhs
-    - tv.danmaku.bili
-    - com.sina.weibo
-    - com.baidu.searchbox
-    - com.autonavi.minimap
-    - com.sankuai.meituan
-    - com.dianping.v1
-    - ctrip.android.view
-    - com.MobileTicket
-    - com.alibaba.android.rimet
-    - com.larksuite.suite
-    - com.tencent.wework
-    - cn.wps.moffice_eng
-    - com.netease.cloudmusic
-    - com.tencent.qqmusic
-    - com.qiyi.video
-    - com.tencent.qqlive
-    - com.youku.phone
-    - com.hunantv.imgo.activity
-    - com.zhihu.android
-    - com.xingin.xhs
-    - com.ss.android.article.news
-    - com.xunmeng.pinduoduo
-    - com.sdu.didi.psnger
-    - com.sankuai.meituan.takeoutnew
-    - me.ele
-    - com.box.android
-    - com.amazon.mShop.android.shopping
-    - com.tencent.tmgp.sgame
-    - com.tencent.tmgp.pubgmhd
-    - com.tencent.tmgp.yuanmengzx
-    - com.netease.party
-    - com.miHoYo.GenshinImpact
-    - com.taobao.lite
-    - com.lianjia.beike
-    - com.anjuke.android.app
-    - com.homelink.lianjia
-    - com.wuba
-    - com.ganji.android
-    - com.suning.mobile.ebuy
-    - com.achievo.vipshop
-    - com.netease.newsreader.activity
-    - com.ifeng.news2
-    - com.baidu.baijia
-    - com.qihoo.browser
-    - com.sogou.activity.source

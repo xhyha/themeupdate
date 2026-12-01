@@ -33,26 +33,18 @@ TITLE = "锤锤乐"
 TITLE_CN = "锤锤乐 · 萌地鼠打地鼠"
 AUTHOR = "ComfyUI 主题工坊"
 
-# 与 build_theme_package.py 的 APPS 包名映射保持一致
-APPS = {
-    "wechat": "com.tencent.mm", "qq": "com.tencent.mobileqq",
-    "alipay": "com.eg.android.AlipayGphone", "taobao": "com.taobao.taobao",
-    "jd": "com.jingdong.app.mall", "douyin": "com.ss.android.ugc.aweme",
-    "kuaishou": "com.smile.gifmaker", "xiaohongshu": "com.xingin.xhs",
-    "bilibili": "tv.danmaku.bili", "weibo": "com.sina.weibo",
-    "baidu": "com.baidu.searchbox", "amap": "com.autonavi.minimap",
-    "meituan": "com.sankuai.meituan", "dianping": "com.dianping.v1",
-    "ctrip": "ctrip.android.view", "rail12306": "com.MobileTicket",
-    "dingtalk": "com.alibaba.android.rimet", "tencentmeeting": "com.tencent.wework",
-    "wps": "cn.wps.moffice_eng", "neteasemusic": "com.netease.cloudmusic",
-    "qqmusic": "com.tencent.qqmusic", "iqiyi": "com.qiyi.video",
-    "tencentvideo": "com.tencent.qqlive", "youku": "com.youku.phone",
-    "zhihu": "com.zhihu.android", "toutiao": "com.ss.android.article.news",
-    "pinduoduo": "com.xunmeng.pinduoduo", "didi": "com.sdu.didi.psnger",
-    "honorofkings": "com.tencent.tmgp.sgame", "yuanmeng": "com.tencent.tmgp.yuanmengzx",
-}
+# 鸿蒙 5.0+ 必做图标清单（93 = 官方39 + 三方54）
+# 单一数据源: icon_manifest.py —— 鸿蒙原生包名, 勿再使用 Android 包名
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from icon_manifest import all_icons
+
+MANIFEST = all_icons()          # icon_id → (中文名, 鸿蒙包名, confirmed, category)
+APPS = {k: v[1] for k, v in MANIFEST.items()}   # 兼容旧引用: icon_id → 包名
+NAMES = {k: v[0] for k, v in MANIFEST.items()}  # icon_id → 中文名
 DOCK = ["wechat", "alipay", "amap", "neteasemusic"]
-GRID = [k for k in APPS if k not in DOCK][:20]
+# 桌面预览网格: 优先使用包名已核实的图标
+GRID = [k for k in MANIFEST if k not in DOCK and MANIFEST[k][2]][:20]
 
 DESCRIPTION_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <HwTheme>
@@ -81,8 +73,16 @@ UNLOCK_XML = """<?xml version="1.0" encoding="utf-8"?>
 
 
 def icon_path(app):
+    """定位图标文件; 未生成的图标用第一个可用图标占位, 保证打包不中断"""
     import glob
-    return sorted(glob.glob(os.path.join(DELIVER, "icons", "256", f"{app}_*.png")))[0]
+    hits = sorted(glob.glob(os.path.join(DELIVER, "icons", "256", f"{app}_*.png")))
+    if hits:
+        return hits[0]
+    fallback = sorted(glob.glob(os.path.join(DELIVER, "icons", "256", "*.png")))
+    if fallback:
+        print(f"  [占位] {app} 未生成, 用 {os.path.basename(fallback[0])} 占位")
+        return fallback[0]
+    raise FileNotFoundError("deliver/icons/256 下没有任何图标")
 
 
 def font(size, bold=True):
@@ -123,8 +123,7 @@ def compose_desktop_preview(wall):
         ic = Image.open(icon_path(app)).convert("RGB").resize((132, 132),
                                                               Image.LANCZOS)
         im.paste(ic, (cx - 66, cy - 66), mask_r)
-        from build_theme_package import APPS
-        d.text((cx, cy + 84), APPS[app][0], font=font(34, False),
+        d.text((cx, cy + 84), NAMES.get(app, app), font=font(34, False),
                fill=(255, 255, 255), anchor="ma",
                stroke_width=3, stroke_fill=(50, 50, 50))
     for i in range(4):
@@ -201,8 +200,22 @@ def main():
     # icons 嵌套 zip
     icons_buf = io.BytesIO()
     with zipfile.ZipFile(icons_buf, "w", zipfile.ZIP_DEFLATED) as z:
-        for app, pkgname in APPS.items():
-            z.write(icon_path(app), f"{pkgname}.png")
+        # 鸿蒙 5.0+ 必做 93 图标:
+        #   包名已核实 → {harmonyos_pkg}.png
+        #   包名待核实 → {icon_id}.png 占位（Theme Studio 核对后重打包）
+        for app, (name_cn, pkgname, confirmed, _cat) in MANIFEST.items():
+            arcname = pkgname if (confirmed and pkgname) else f"{app}.png"
+            z.write(icon_path(app), arcname)
+        # 实时时钟三层（官方必做39的一部分）
+        rt_dir = os.path.join(DELIVER, "icons", "realtime")
+        for fname in ("ic_deskclock_background.png",
+                      "ic_deskclock_hour.png",
+                      "ic_deskclock_second.png"):
+            fp = os.path.join(rt_dir, fname)
+            if os.path.isfile(fp):
+                z.write(fp, fname)
+            else:
+                print(f"  [缺] 实时图层 {fname} (可由 sys_clock 切层产出)")
     with open(os.path.join(pkg, "icons"), "wb") as f:
         f.write(icons_buf.getvalue())
 
