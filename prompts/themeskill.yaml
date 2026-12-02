@@ -203,13 +203,22 @@ theme_studio_project:
     naming_rule: "目录名 = 官方鸿蒙包名(com.tencent.wechat); 包名未核实的候补以 app_id 命名目录"
   lock:
     path: lock/bj.png
-    note: 锁屏背景
+    note: "锁屏兜底图 3120×3120"
   home:
     path: home/bj.png
-    note: 桌面背景(与预览图一致)
+    note: "静态桌面 3120×3120"
+    video: "home/video_1080x2340.mp4 + video_1440x2208.mp4 + video_1148x2480.mp4 (H.264/H.265, 60fps)"
   aod:
     path: aod/bj.png
-    note: 熄屏显示(深色底+荧光元素)
+    note: "熄屏背景图 1080×744; 数字时钟数字 120×192 由系统绘制"
+  fa:
+    path: fa/
+    sizes:
+      4x4: 9100×9100
+      2x4: 4550×9100
+      2x2: 4550×4550
+      1x2: 2275×4550
+    note: 百变卡片, 2275px/格
   skins:
     notification: skins/notification/bj.png
     control_center: skins/control_center/bj.png
@@ -227,9 +236,9 @@ theme_studio_project:
 
 # 官方必做设计项与目录的对应
 mustdo_to_dir:
-  熄屏显示: aod/bj.png
-  锁屏: lock/bj.png
-  桌面: home/bj.png
+  熄屏显示: "aod/bj.png (1080×744) + 数字时钟数字120×192系统绘制"
+  锁屏: "lock/bj.png (3120×3120 兜底图)"
+  桌面: "home/bj.png (3120×3120) + home/video_*.mp4 ×3 60fps"
   图标93: "icons/{pkg}/foreground+background + 三方模板 + ic_deskclock_*"
   控制中心: skins/control_center/bj.png
   通知中心: skins/notification/bj.png
@@ -240,6 +249,7 @@ mustdo_to_dir:
   封面图: preview/cover.jpg
   详情图: preview/detail_0.jpg
   预览视频: preview/preview.mp4
+  百变卡片: "fa/{4x4,2x4,2x2,1x2}.png (2275px/格)"
 
 # 旧版 EMUI hwt 结构仅存档参考, 不再作为交付口径
 legacy_hwt_structure_note: "hwt 由 Theme Studio Pro 打包产出; EMUI 兼容包见 git 历史 cf52a4c"
@@ -276,25 +286,30 @@ icon_mask_rule:
 # 按行业惯例占位, 需在 Theme Studio Pro 或文档恢复抓取后回填
 per_item_spec:
   lock_锁屏:
-    status: pending
+    status: verified   # 来源: Theme Studio Pro 实测 (2026-12-03)
+    fallback_image: "锁屏兜底图 3120×3120"
     known:
       - "审核: 锁屏图片动画清晰流畅; 双指捏合切换主题不得黑屏"
-      - "EMUI 时代样式枚举: magazine(杂志) / simple(简约) → 鸿蒙沿用待核"
-      - "需要时间/日期组件与解锁提示区域(避免被系统组件遮挡)"
-    todo: 官方锁屏章节(规范第2节)全文
+      - "工程产出: lock/bj.png 3120×3120"
   home_桌面:
-    status: pending
+    status: verified   # 来源: Theme Studio Pro 实测
+    static: "静态桌面壁纸 3120×3120"
+    video:
+      format: "MP4 (H.265/H.264), 60fps"
+      resolutions:
+        直板机: 1080×2340
+        PuraX: 1440×2208
+        两折叠: 1148×2480
     known:
       - "审核: 桌面壁纸与预览图完全一致"
-      - "EMUI 存档: home_wallpaper_0.jpg 2160×2160 JPG"
-      - "鸿蒙 NEXT 移动端壁纸尺寸待核(工程内以 1080×2340 与 2160×2160 双份交付)"
-    todo: "官方桌面章节(规范第3节): 网格/dock/文件夹样式/负一屏"
+      - "工程产出: home/bj.png (3120²) + home/video_{w}x{h}.mp4 ×3"
   aod_熄屏显示:
-    status: pending
+    status: verified   # 来源: Theme Studio Pro 实测
+    digit_clock: "数字时钟数字尺寸 120×192px (系统绘制, 素材无需画数字)"
+    background: "熄屏背景图 1080×744"
     known:
-      - "必做; 深色底+低亮度荧光元素(夜间护眼)"
-      - "时钟/日期为系统绘制, 背景素材避开中央信息区"
-    todo: "官方熄屏显示章节: 具体尺寸/格式/元素亮度阈值"
+      - "深色底+低亮度荧光元素; 中央信息区(时间/日期)留白避开"
+      - "工程产出: aod/bj.png 1080×744"
   icons_图标:
     status: verified
     detail: 见 official_icons_static_36 / official_icons_realtime_3 / third_party_icons_54 / layered_icon_spec / icon_mask_rule
@@ -311,11 +326,15 @@ per_item_spec:
       - "预览视频须与实际效果一致(审核条款)"
     todo: 封面图尺寸比例 / 详情图张数与尺寸 / 视频时长·分辨率·大小上限
   fa_百变卡片:
-    status: pending
-    known:
-      - "6.0 升级指导含『百变卡片（fa）』章节(目录已核实存在)"
-      - "当前工程已产 9 张卡片素材, 规格待官方章节核实"
-    todo: fa 卡片尺寸/圆角/交互要求
+    status: verified   # 来源: Theme Studio Pro 实测
+    grid_sizes: [4×4, 2×4, 2×2, 1×2]
+    cell_unit: "2275px/格 (9100÷4)"
+    canvas:
+      4x4: 9100×9100
+      2x4: 4550×9100
+      2x2: 4550×4550
+      1x2: 2275×4550
+    engineering: "工程产出: fa/{4x4,2x4,2x2,1x2}.png 透明底, 卡片画稿等比居中"
   dark_mode_深色模式:
     status: pending
     known: ["PC 主题规范含『深色模式』独立章节; 手机端是否强制待核"]

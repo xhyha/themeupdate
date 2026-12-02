@@ -19,10 +19,11 @@ import glob
 import json
 import os
 import shutil
+import subprocess
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icon_manifest import all_icons
@@ -31,7 +32,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICONS_1024 = os.path.join(ROOT, "output", "icons", "1024")
 SKIER_ASSETS = os.path.join(ROOT, "output", "theme_package", "assets_ski")
 HARMONY_ASSETS = os.path.join(ROOT, "output", "deliver", "harmonyos_assets")
+CARDS = os.path.join(ROOT, "output", "deliver", "cards")
 PROJECT = os.path.join(ROOT, "output", "theme_studio", "panda_ski")
+
+# Theme Studio Pro 实测规格 (2026-12-03)
+SPEC = {
+    "lock_fallback": (3120, 3120),       # 锁屏兜底图
+    "home_static": (3120, 3120),         # 静态桌面
+    "home_video": [(1080, 2340), (1440, 2208), (1148, 2480)],  # 直板机/PuraX/两折叠, 60fps
+    "aod_bg": (1080, 744),               # 熄屏背景图
+    "aod_digit": (120, 192),             # 数字时钟数字(系统绘制)
+    "fa_cell": 2275,                     # 百变卡片 2275px/格
+    "fa_canvas": {"4x4": (9100, 9100), "2x4": (4550, 9100),
+                  "2x2": (4550, 4550), "1x2": (2275, 4550)},
+}
 
 
 def corner_color(im, n=24):
@@ -129,6 +143,57 @@ def copy_skin(src_glob, dst_dir, label):
     print(f"  {dst_dir}/bj.png")
 
 
+def wall_3120(src, dst):
+    """兜底图: 3120×3120, 画稿等比居中 + 同图模糊放底填充空白"""
+    W, H = SPEC["lock_fallback"]
+    im = Image.open(src).convert("RGB")
+    base = im.resize((W, H)).filter(ImageFilter.GaussianBlur(56))
+    art = im.copy()
+    art.thumbnail((W, H), Image.LANCZOS)
+    base.paste(art, ((W - art.width) // 2, (H - art.height) // 2))
+    base.save(dst, quality=92)
+    print(f"  {os.path.relpath(dst, PROJECT)} {W}×{H}")
+
+
+def aod_bg(src, dst):
+    """熄屏背景 1080×744: 长边适配后取中央横幅"""
+    W, H = SPEC["aod_bg"]
+    im = Image.open(src).convert("RGB")
+    scale = W / im.width
+    im = im.resize((W, int(im.height * scale)), Image.LANCZOS)
+    top = (im.height - H) // 2
+    im.crop((0, top, W, top + H)).save(dst, quality=92)
+    print(f"  {os.path.relpath(dst, PROJECT)} {W}×{H}")
+
+
+def video_wall(src, w, h, dst):
+    """视频桌面: H.264 60fps, 三种机型分辨率"""
+    vf = (f"scale={w}:{h}:force_original_aspect_ratio=increase,"
+          f"crop={w}:{h},fps=60")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src,
+                    "-vf", vf, "-c:v", "libx264", "-crf", "20",
+                    "-preset", "medium", "-pix_fmt", "yuv420p",
+                    "-movflags", "+faststart", dst], check=True)
+    print(f"  {os.path.relpath(dst, PROJECT)} {w}×{h}@60")
+
+
+def fa_cards():
+    """百变卡片: 2275px/格 × {4x4,2x4,2x2,1x2}, 画稿等比居中于透明画布"""
+    out = os.path.join(PROJECT, "fa")
+    os.makedirs(out, exist_ok=True)
+    arts = sorted(glob.glob(os.path.join(CARDS, "*.png")))
+    if not arts:
+        print("  [缺] 百变卡片画稿")
+        return
+    for i, (grid, (W, H)) in enumerate(SPEC["fa_canvas"].items()):
+        canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        art = Image.open(arts[i % len(arts)]).convert("RGBA")
+        art.thumbnail((W, H), Image.LANCZOS)
+        canvas.paste(art, ((W - art.width) // 2, (H - art.height) // 2), art)
+        canvas.save(os.path.join(out, f"{grid}.png"), optimize=True)
+        print(f"  fa/{grid}.png {W}×{H}")
+
+
 def build():
     if os.path.isdir(PROJECT):
         shutil.rmtree(PROJECT)
@@ -154,12 +219,27 @@ def build():
         hits = sorted(glob.glob(os.path.join(SKIER_ASSETS, pattern)))
         if hits:
             os.makedirs(os.path.join(PROJECT, os.path.dirname(dst)), exist_ok=True)
-            shutil.copy(hits[0], os.path.join(PROJECT, dst))
-            print(f"  {dst}")
+            wall_3120(hits[0], os.path.join(PROJECT, dst))
         else:
             print(f"  [缺] {dst}")
 
-    copy_skin("aod_display*.png", "aod", "熄屏显示")
+    live = os.path.join(SKIER_ASSETS, "panda_ski_live.mp4")
+    if os.path.isfile(live):
+        vd = os.path.join(PROJECT, "home")
+        os.makedirs(vd, exist_ok=True)
+        for w, h in SPEC["home_video"]:
+            video_wall(live, w, h, os.path.join(vd, f"video_{w}x{h}.mp4"))
+    else:
+        print("  [缺] 视频桌面源")
+
+    aod_hits = sorted(glob.glob(os.path.join(HARMONY_ASSETS, "aod_display*.png")))
+    if aod_hits:
+        os.makedirs(os.path.join(PROJECT, "aod"), exist_ok=True)
+        aod_bg(aod_hits[0], os.path.join(PROJECT, "aod", "bj.png"))
+    else:
+        print("  [缺] 熄屏显示背景")
+
+    fa_cards()
     copy_skin("notification_bg*.png", "skins/notification", "通知中心")
     copy_skin("control_bg*.png", "skins/control_center", "控制中心")
     copy_skin("earphone_popup*.png", "skins/earphone", "耳机弹窗")
