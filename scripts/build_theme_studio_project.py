@@ -194,6 +194,66 @@ def fa_cards():
         print(f"  fa/{grid}.png {W}×{H}")
 
 
+def darken(im, factor=0.55):
+    """暗色变体: 简单压暗(全出血图/背景层用)"""
+    arr = np.asarray(im.convert("RGB")).astype(np.float32) * factor
+    return Image.fromarray(arr.astype(np.uint8), "RGB")
+
+
+def build_dark():
+    """深色模式镜像树: 尺寸与浅色一致, 背景压暗, 前景/遮罩/时钟不变"""
+    out = os.path.join(PROJECT, "dark")
+
+    # 全出血背景: 锁屏/桌面 3120² 压暗, 熄屏本就深色原样复制
+    for rel, factor in (("lock/bj.png", 0.55), ("home/bj.png", 0.55),
+                        ("aod/bj.png", 1.0)):
+        src = os.path.join(PROJECT, rel)
+        if not os.path.isfile(src):
+            continue
+        dst = os.path.join(out, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        im = Image.open(src).convert("RGB")
+        (im if factor == 1.0 else darken(im, factor)).save(dst, quality=92)
+
+    # skins 背景压暗
+    for bj in glob.glob(os.path.join(PROJECT, "skins", "*", "bj.png")):
+        rel = os.path.relpath(bj, PROJECT)
+        dst = os.path.join(out, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        darken(Image.open(bj).convert("RGB")).save(dst, quality=92)
+
+    # 图标: 背景层压暗重生成, 前景原样
+    done = 0
+    for d in sorted(glob.glob(os.path.join(PROJECT, "icons", "*"))):
+        if not os.path.isdir(d):
+            continue
+        name = os.path.basename(d)
+        bgp = os.path.join(d, "background.png")
+        fgp = os.path.join(d, "foreground.png")
+        ddst = os.path.join(out, "icons", name)
+        os.makedirs(ddst, exist_ok=True)
+        if os.path.isfile(bgp):
+            bgc = corner_color(Image.open(bgp).convert("RGB").resize((8, 8)))
+            bg_layer(bgc, 512)
+            darken(Image.open(bgp).convert("RGB"), 0.45).save(
+                os.path.join(ddst, "background.png"), optimize=True)
+        if os.path.isfile(fgp):
+            shutil.copy(fgp, os.path.join(ddst, "foreground.png"))
+        done += 1
+    # 模板三件套 + 实时时钟(遮罩/前景不变)
+    for f in ("icon_mask.png", "foreground.png"):
+        fp = os.path.join(PROJECT, "icons", f)
+        if os.path.isfile(fp):
+            shutil.copy(fp, os.path.join(out, "icons", f))
+    tp = os.path.join(PROJECT, "icons", "background.png")
+    if os.path.isfile(tp):
+        darken(Image.open(tp).convert("RGB"), 0.45).save(
+            os.path.join(out, "icons", "background.png"), optimize=True)
+    for f in glob.glob(os.path.join(PROJECT, "icons", "ic_deskclock*.png")):
+        shutil.copy(f, os.path.join(out, "icons"))
+    print(f"  dark/: 锁屏/桌面/熄屏 + skins×7 + icons×{done} 镜像完成")
+
+
 def build():
     if os.path.isdir(PROJECT):
         shutil.rmtree(PROJECT)
@@ -268,6 +328,7 @@ def build():
     if os.path.isfile(live):
         shutil.copy(live, os.path.join(pv, "preview.mp4"))
     print("  preview: cover.jpg + detail_0.jpg + preview.mp4")
+    build_dark()
 
 
 if __name__ == "__main__":

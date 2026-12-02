@@ -219,6 +219,9 @@ theme_studio_project:
       2x2: 4550×4550
       1x2: 2275×4550
     note: 百变卡片, 2275px/格
+  dark:
+    path: dark/
+    rule: "深色模式镜像树, 尺寸与浅色完全一致; 背景压暗, 前景/遮罩不变"
   skins:
     notification: skins/notification/bj.png
     control_center: skins/control_center/bj.png
@@ -336,8 +339,11 @@ per_item_spec:
       1x2: 2275×4550
     engineering: "工程产出: fa/{4x4,2x4,2x2,1x2}.png 透明底, 卡片画稿等比居中"
   dark_mode_深色模式:
-    status: pending
-    known: ["PC 主题规范含『深色模式』独立章节; 手机端是否强制待核"]
+    status: verified   # 来源: Theme Studio Pro 实测 (2026-12-03)
+    rule: "所有素材尺寸与浅色版完全一致, 交付暗色变体"
+    engineering: "dark/ 镜像树: 同名同尺寸, 背景层压暗(~55%亮度), 前景/遮罩/时钟层不变"
+    known:
+      - "PC 规范含『深色模式』独立章节; 手机端按同一尺寸口径交付"
   package_notes_主题包制作注意事项:
     status: pending
     known: ["官方规范第9节『主题包制作注意事项』存在, 内容未提取"]
