@@ -28,11 +28,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = os.path.join(ROOT, "workflows", "api")
 
 TEMPLATE = (
-    "可爱萌系自走棋对战风格手机壁纸，满版全出血构图，画面完全铺满整个画布直到四边，没有边框，没有画框。\n"
+    "手工针毡羊毛毡质感可爱手机壁纸，满版全出血构图，画面完全铺满整个画布直到四边，没有边框，没有画框。\n"
     "主题：{theme}。{detail}\n"
-    "构图：{layout}。色彩：{palette}。"
-    "软糖质感 3D 渲染，Q 版三头身圆墩对战兽软萌可爱，奥术光效与金币点缀，"
-    "细节丰富但不杂乱，电影级质感，超精细，8K。\n"
+    "构图：{layout}。色彩：{palette}。\n"
+    "{style}\n"
     "无文字，无字母，无水印，无边框，无画框，无四角圆角，无边缘留白。"
 )
 
@@ -86,6 +85,7 @@ def main():
             text = TEMPLATE.format(
                 theme=theme["theme"], detail=theme["detail"],
                 layout=cfg["layouts"][kind], palette=theme["palette"],
+                style=cfg.get("style", "手工针毡羊毛毡质感，柔和窗光，颜色温柔低饱和。"),
             )
             for nid in find_nodes(prompt, "TextEncodeQwenImage21"):
                 prompt[nid]["inputs"]["prompt"] = text

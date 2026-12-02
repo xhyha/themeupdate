@@ -33,7 +33,9 @@ ICONS_1024 = os.path.join(ROOT, "output", "icons", "1024")
 SKIER_ASSETS = os.path.join(ROOT, "output", "theme_package", "assets_ski")
 HARMONY_ASSETS = os.path.join(ROOT, "output", "deliver", "harmonyos_assets")
 CARDS = os.path.join(ROOT, "output", "deliver", "cards")
-PROJECT = os.path.join(ROOT, "output", "theme_studio", "panda_ski")
+WALLS = os.path.join(ROOT, "output", "deliver", "wallpapers")
+THEME = sys.argv[1] if len(sys.argv) > 1 else "panda_ski"
+PROJECT = os.path.join(ROOT, "output", "theme_studio", THEME)
 
 # Theme Studio Pro 实测规格 (2026-12-03)
 SPEC = {
@@ -254,37 +256,97 @@ def build_dark():
     print(f"  dark/: 锁屏/桌面/熄屏 + skins×7 + icons×{done} 镜像完成")
 
 
+def write_weather_switch():
+    """场景壁纸切换参考 XML: 天气/季节变量名以 Theme Studio Pro 引擎文档为准"""
+    scenes = sorted(glob.glob(os.path.join(PROJECT, "home", "scenes", "*.png")))
+    if not scenes:
+        return
+    lines = ['<?xml version="1.0" encoding="utf-8"?>',
+             '<!-- 场景壁纸切换: 变量名/枚举值以 Theme Studio Pro 引擎文档为准,',
+             '     此处 weather_idx 为占位枚举: 0春晴 1春雨 2夏晴 3夏雷 4秋晴 5秋雾 6冬雪 7冬晴 -->',
+             '<HWTheme>']
+    for i, s in enumerate(scenes):
+        name = os.path.splitext(os.path.basename(s))[0]
+        vis = "eq(#weather_idx,%d)" % i if i else ""
+        lines.append(f'  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" '
+                     f'src="scenes/{os.path.basename(s)}" visibility="{vis or "true"}" />')
+    lines.append('</HWTheme>')
+    with open(os.path.join(PROJECT, "home", "weather_switch.xml"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    print(f"  home/weather_switch.xml ({len(scenes)} 场景)")
+
+
 def build():
     if os.path.isdir(PROJECT):
         shutil.rmtree(PROJECT)
     os.makedirs(PROJECT)
 
+    THEME_META = {
+        "panda_ski": {"title": "熊猫滑雪", "title_en": "PandaSki",
+                      "style": "雪境羊毛毡"},
+        "four_seasons": {"title": "四季物语", "title_en": "FourSeasons",
+                         "style": "毛绒天气手工针毡"},
+    }.get(THEME, {"title": THEME, "title_en": THEME, "style": "毛绒手作"})
     with open(os.path.join(PROJECT, "description.json"), "w", encoding="utf-8") as f:
         json.dump({
-            "title": "熊猫滑雪",
-            "title_en": "PandaSki",
+            "title": THEME_META["title"],
+            "title_en": THEME_META["title_en"],
             "author": "AI Theme Studio",
             "version": "1.0.0",
             "target": "HarmonyOS 5.0+",
-            "style": "雪境羊毛毡",
+            "style": THEME_META["style"],
             "icon_count": 93,
         }, f, ensure_ascii=False, indent=2)
 
     build_icons()
 
-    for dst, pattern, label in (
-        ("home/bj.png", "panda_wall_desktop*.png", None),
-        ("lock/bj.png", "panda_wall_mobile*.png", None),
-    ):
-        hits = sorted(glob.glob(os.path.join(SKIER_ASSETS, pattern)))
+    if THEME == "panda_ski":
+        wall_sources = [
+            ("home/bj.png", os.path.join(SKIER_ASSETS, "panda_wall_desktop*.png")),
+            ("lock/bj.png", os.path.join(SKIER_ASSETS, "panda_wall_mobile*.png")),
+        ]
+    else:
+        # 场景主题: 门面场景作兜底, 全部场景入 home/scenes/
+        scene_ids = ["spring_sunny", "spring_rain", "summer_sunny", "summer_thunder",
+                     "autumn_sunny", "autumn_foggy", "winter_snowy", "winter_clear"]
+        scenes = []
+        for sid in scene_ids:
+            hits = sorted(glob.glob(os.path.join(WALLS, f"{sid}_desktop_*.jpg")))
+            if hits:
+                scenes.append(hits[0])
+        wall_sources = []
+        if scenes:
+            front = sorted(glob.glob(os.path.join(WALLS, "spring_sunny_desktop_*.jpg")))
+            home_src = front[0] if front else scenes[0]
+            lock_src = home_src.replace("_desktop_3120_", "_mobile_1080x2340_")
+            wall_sources.append(("home/bj.png", home_src))
+            wall_sources.append(("lock/bj.png", lock_src))
+            sd = os.path.join(PROJECT, "home", "scenes")
+            os.makedirs(sd, exist_ok=True)
+            for s in scenes:
+                dst = os.path.join(sd, os.path.basename(s).replace(".jpg", ".png"))
+                shutil.copy(s, dst)
+            print(f"  home/scenes/: {len(scenes)} 张场景壁纸")
+
+    for dst, pattern in wall_sources:
+        hits = sorted(glob.glob(pattern)) if not os.path.isfile(pattern) else [pattern]
         if hits:
             os.makedirs(os.path.join(PROJECT, os.path.dirname(dst)), exist_ok=True)
             wall_3120(hits[0], os.path.join(PROJECT, dst))
         else:
             print(f"  [缺] {dst}")
 
-    live = os.path.join(SKIER_ASSETS, "panda_ski_live.mp4")
-    if os.path.isfile(live):
+    if THEME != "panda_ski":
+        write_weather_switch()
+
+    if THEME == "panda_ski":
+        live = os.path.join(SKIER_ASSETS, "panda_ski_live.mp4")
+    else:
+        cands = sorted(glob.glob(os.path.join(ROOT, "output", "deliver_demo",
+                                              "live_wallpaper", "*.mp4")),
+                       key=os.path.getmtime)
+        live = cands[-1] if cands else None
+    if live and os.path.isfile(live):
         vd = os.path.join(PROJECT, "home")
         os.makedirs(vd, exist_ok=True)
         for w, h in SPEC["home_video"]:
@@ -314,7 +376,12 @@ def build():
 
     pv = os.path.join(PROJECT, "preview")
     os.makedirs(pv, exist_ok=True)
-    wall = Image.open(glob.glob(os.path.join(SKIER_ASSETS, "panda_wall_desktop*.png"))[0])
+    cover_src = os.path.join(PROJECT, "home", "bj.png")
+    if os.path.isfile(cover_src):
+        wall = Image.open(cover_src)
+    else:
+        wall = Image.open(glob.glob(
+            os.path.join(SKIER_ASSETS, "panda_wall_desktop*.png"))[0])
     cover = wall.copy()
     cover.thumbnail((600, 840), Image.LANCZOS)
     cover.convert("RGB").save(os.path.join(pv, "cover.jpg"), quality=90)
@@ -324,9 +391,9 @@ def build():
         Image.open(os.path.join(pv, "detail_0_tmp.png")).convert("RGB").save(
             os.path.join(pv, "detail_0.jpg"), quality=90)
         os.remove(os.path.join(pv, "detail_0_tmp.png"))
-    live = os.path.join(SKIER_ASSETS, "panda_ski_live.mp4")
-    if os.path.isfile(live):
-        shutil.copy(live, os.path.join(pv, "preview.mp4"))
+    theme_video = os.path.join(PROJECT, "home", "video_1080x2340.mp4")
+    if os.path.isfile(theme_video):
+        shutil.copy(theme_video, os.path.join(pv, "preview.mp4"))
     print("  preview: cover.jpg + detail_0.jpg + preview.mp4")
     build_dark()
 
