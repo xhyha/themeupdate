@@ -14,13 +14,14 @@
 
 meta:
   name: themeskill-huawei-harmonyos
-  version: "3.0"
+  version: "3.1"
   target: "HarmonyOS 5.0+ / 6.0 / 7.0"
   tool: "Theme Studio Pro (web) / Theme Studio (desktop)"
   spec_urls:
     - "developer.huawei.com/consumer/cn/doc/content/themes-specification-next-0000002371431700"
     - "developer.huawei.com/consumer/cn/doc/content/themes-specification-next6-0000002531251229"
     - "developer.huawei.com/consumer/cn/doc/content/harmonyos5-theme-test-0000002318301165"
+  audit_note: "固化状态见 per_item_spec: icons 已100%核实; lock/home/aod/skins/preview/fa/深色模式/打包注意事项 标记 pending 待回填"
 
 # ============================================================
 # 0. 必做设计项总计（HarmonyOS 5.0 官方快速指引表·原文）
@@ -243,7 +244,88 @@ mustdo_to_dir:
 # 旧版 EMUI hwt 结构仅存档参考, 不再作为交付口径
 legacy_hwt_structure_note: "hwt 由 Theme Studio Pro 打包产出; EMUI 兼容包见 git 历史 cf52a4c"
 
-description_xml_example: |
+# ============================================================
+# 4.5 主题引擎 XML 语法（官方 5.0升级6.0指导·原文摘录）
+# ============================================================
+engine_xml_syntax:
+  image_fullbleed: '<Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="bj.png" />'
+  video_charging: |
+    <Video name="video1" h="#h" looping="true" play="true" sound="0" src="turbo.mp4"
+           scaleType="center_crop" isTransparent="true"
+           visibility="eq(#turbo_status,2)" w="#w" />
+    <Video name="video2" h="#h" looping="true" play="true" sound="0" src="charge.mp4"
+           scaleType="center_crop" isTransparent="true"
+           visibility="ne(#turbo_status,2)" w="#w" />
+  notes:
+    - "#w/#h 为画布尺寸变量; visibility 支持条件表达式 eq()/ne()"
+    - "充电动效: 快充(turbo_status=2)播 turbo.mp4, 普通充电播 charge.mp4, 静音循环"
+    - "动态壁纸同样用 <Video>, 但审核规定不得无限循环(功耗), looping 慎用"
+
+# ============================================================
+# 4.6 遮罩缩放规则（官方 5.0 规范·原文）
+# ============================================================
+icon_mask_rule:
+  origin: "以第三方应用图标为参考, 对 icon_mask 黑色像素外切矩形的长边进行等比缩放, 然后做居中裁剪"
+  min_black_rect: "黑色像素外切矩形 ≥ 216×216px"
+  our_template: "512×512, 圆角方形黑区 400×400 (inset 56, radius 96)"
+
+# ============================================================
+# 4.7 逐设计项要求 · 固化状态审计（v3.1）
+# ============================================================
+# verified = 已从官方文档原文核实; pending = 官方文档该区块尚未成功提取,
+# 按行业惯例占位, 需在 Theme Studio Pro 或文档恢复抓取后回填
+per_item_spec:
+  lock_锁屏:
+    status: pending
+    known:
+      - "审核: 锁屏图片动画清晰流畅; 双指捏合切换主题不得黑屏"
+      - "EMUI 时代样式枚举: magazine(杂志) / simple(简约) → 鸿蒙沿用待核"
+      - "需要时间/日期组件与解锁提示区域(避免被系统组件遮挡)"
+    todo: 官方锁屏章节(规范第2节)全文
+  home_桌面:
+    status: pending
+    known:
+      - "审核: 桌面壁纸与预览图完全一致"
+      - "EMUI 存档: home_wallpaper_0.jpg 2160×2160 JPG"
+      - "鸿蒙 NEXT 移动端壁纸尺寸待核(工程内以 1080×2340 与 2160×2160 双份交付)"
+    todo: "官方桌面章节(规范第3节): 网格/dock/文件夹样式/负一屏"
+  aod_熄屏显示:
+    status: pending
+    known:
+      - "必做; 深色底+低亮度荧光元素(夜间护眼)"
+      - "时钟/日期为系统绘制, 背景素材避开中央信息区"
+    todo: "官方熄屏显示章节: 具体尺寸/格式/元素亮度阈值"
+  icons_图标:
+    status: verified
+    detail: 见 official_icons_static_36 / official_icons_realtime_3 / third_party_icons_54 / layered_icon_spec / icon_mask_rule
+  skins_应用换肤:
+    status: pending
+    known:
+      - "7 项必做: 控制中心/通知中心/播控中心/音量条/文件夹/耳机弹窗(+6.0充电动效)"
+      - "素材经引擎 XML 引用(见 engine_xml_syntax); 背景命名 bj.png 为官方示例原文"
+    todo: 各换肤项的画布尺寸与组件安全区
+  preview_预览文件:
+    status: pending
+    known:
+      - "封面图/详情图/预览视频 三项必做"
+      - "预览视频须与实际效果一致(审核条款)"
+    todo: 封面图尺寸比例 / 详情图张数与尺寸 / 视频时长·分辨率·大小上限
+  fa_百变卡片:
+    status: pending
+    known:
+      - "6.0 升级指导含『百变卡片（fa）』章节(目录已核实存在)"
+      - "当前工程已产 9 张卡片素材, 规格待官方章节核实"
+    todo: fa 卡片尺寸/圆角/交互要求
+  dark_mode_深色模式:
+    status: pending
+    known: ["PC 主题规范含『深色模式』独立章节; 手机端是否强制待核"]
+  package_notes_主题包制作注意事项:
+    status: pending
+    known: ["官方规范第9节『主题包制作注意事项』存在, 内容未提取"]
+    todo: 全文
+
+# 旧版 EMUI 描述文件样例(存档, Theme Studio Pro 工程不再使用)
+description_xml_example_legacy: |
   <?xml version="1.0" encoding="UTF-8"?>
   <HwTheme>
       <title>PandaSki</title>
