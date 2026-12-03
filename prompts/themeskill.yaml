@@ -45,6 +45,41 @@ must_do_items_v6_extra:
   - 充电动效换肤
   - 图标数量增至96个（93+3，新增项以Theme Studio内置清单为准）
 
+# HarmonyOS 6.0+ 必做清单（主题测试审核规范·原文，2026-12-03 提取）
+# 版本冲突规则: 6.0+ 口径为准(10项)；5.0 的播控中心/音量条/文件夹/封面图/详情图
+# 在 6.0+ 审核表中未列为必做，但工程内仍全部产出（兼容不受罚）
+must_do_items_v6_full:
+  - 预览图
+  - 预览视频
+  - 熄屏显示
+  - 锁屏
+  - 桌面
+  - 图标
+  - 通知中心换肤
+  - 控制中心换肤
+  - 耳机弹窗换肤
+  - 充电动效换肤
+
+# 引擎能力审核条款（主题测试审核规范·原文）
+review_rules_engine:
+  scenario_场景感知:
+    version: 6.1及以上
+    must_support: ["影视与直播", "游戏", "生活服务", "美食", "出行导航"]
+    preview_requirement: 需在预览图中明确告知用户其支持的场景及效果
+    api_note: "场景感知数据开放<Scenarios>: 五类服务分类必须在 categories 参数中声明 (scenarios-0000002581443929)"
+  emotion_情绪感知:
+    version: 6.0及以上
+    rule: 开启情绪感知后锁屏动效随用户表情变化；关闭后不随表情变化
+  widget_标准卡:
+    version: 6.1及以上
+    rule: 标准卡的大小需要与系统服务卡片的大小一致
+  lockscreen_锁屏:
+    - 锁屏界面不得包含游戏APP组件跳转设计（所有版本）
+  minigame_小游戏主题:
+    - 需同时制作跳转至对应小游戏和小游戏APP的跳转入口（所有版本）
+  preview_video:
+    - 预览视频所呈现的功能演示、交互效果应与实际应用效果完全一致（所有版本）
+
 # ============================================================
 # 1. 官方系统图标（必做39个）—— 已从官方文档全量核实
 # ============================================================
@@ -464,3 +499,53 @@ anti_ai_guide:
     B组：毡面纤维纹理、自然色、手工感 → 不像AI
     A组：光滑塑料、高饱和、无瑕 → 一眼AI
     结论：切换至羊毛毡手作风格
+
+# ============================================================
+# 7. 主题中心全目录固化状态（developer.huawei.com/cn/doc/content/mobile-themes）
+# ============================================================
+# 状态: done=已固化进本skill / partial=关键部分已固化,细节待补 / pending=未固化
+#       legacy=旧版本规范, 按"新版本优先"规则明确不适用
+theme_center_catalog:
+  - { item: 新手指南,                        url: beginner-guide-0000001054200638,        status: pending }
+  - { item: 开发教程,                        url: development-tutorial-0000001054519376,  status: pending, note: 主题制作全流程图文教程 }
+  - { item: 主题(总览),                      url: mobile-themes-0000001054531192,         status: pending }
+  - { item: "HarmonyOS 6.0升级6.1指导",      url: harmonyos_6_1-0000002550712266,         status: partial, note: "场景感知五场景/标准卡/情绪感知已固化(经审核规范)" }
+  - { item: "HarmonyOS 5.0升级6.0指导",      url: themes-specification-next6-0000002531251229, status: partial, note: 充电动效XML/必做清单已固化 }
+  - { item: "HarmonyOS 5.0主题设计指导及规范", url: themes-specification-next-0000002371431700, status: done, note: 13必做项/93图标/分层规格/遮罩规则全固化 }
+  - { item: "HarmonyOS 2.0主题设计指导及规范", url: themes-specification-0000001160896163,  status: legacy }
+  - { item: EMUI11.0升级HarmonyOS2.0指导,    url: themes-specification-upgrade-0000001160790879, status: legacy }
+  - { item: "手机/折叠屏/平板主题规范区别(5.0+)", url: differences-themes-next-0000002505040489, status: pending }
+  - { item: "手机/折叠屏/平板主题规范区别(4.x)",  url: differences-themes-0000001103278304,  status: legacy }
+  - { item: 表盘主题,                        url: watchface-0000001054571181,             status: pending }
+  - { item: 熄屏显示,                        url: aod-0000001054371157,                   status: partial, note: "Pro实测尺寸已固化(背景1080×744/数字120×192); 设计细节待补" }
+  - { item: 百变卡片,                        url: themes-fa-0000002371591588,             status: partial, note: "Pro实测尺寸已固化(2275px/格四画布); 交互细节待补" }
+  - { item: 图标,                            url: icons-0000002632507364,                 status: done, note: 93清单/包名/分层全固化 }
+  - { item: 图标设计指南(系统图标),           url: icons_designguide_scope_sysicons-0000002801345791, status: partial, note: 分层素材规格已固化 }
+  - { item: 主题引擎(4.X及以下),             url: themes-engine-0000001054452463,         status: legacy }
+  - { item: "HarmonyOS 5.0+主题引擎规范",    url: themes-engine-next-0000002242508358,    status: partial, note: "结构/位置标签/元素/2D动效五件套/Command已固化; 各元素属性页与3D章节待补" }
+  - { item: "引擎·应用位置",                 url: themes-engine-next-scope-0000002279698481, status: done, note: "Lockscreen/Wallpaper/Widget 标签已固化" }
+  - { item: 引擎·2D基础动效,                 url: themes-engine-next-2d-0000002471235130, status: done, note: 动效五件套标签已固化 }
+  - { item: 引擎·2D高级动效,                 url: themes-engine-next-2da-0000002504275081, status: pending }
+  - { item: 引擎·3D高级动效,                 url: themes-engine-next-3d-0000002504355019, status: pending }
+  - { item: 引擎·基础命令Command,            url: themes-engine-next-base-command-0000002504354913, status: done, note: visibility/animation 取值已固化 }
+  - { item: 引擎·场景感知Scenarios,          url: scenarios-0000002581443929,             status: done, note: 五场景必做+categories声明已固化 }
+  - { item: 引擎·IntentCommand,              url: themes-engine-next-base-intentcommand-0000002471235064, status: pending }
+  - { item: 引擎·MediaController,            url: themes-engine-next-base-mediacontroller-0000002471235098, status: pending }
+  - { item: 引擎·可交互桌面,                 url: themes-engine-next-base-interactivehome-0000002504275063, status: pending, note: 左右滑动/双击事件触发动态桌面 }
+  - { item: "HarmonyOS 4.X及以下引擎规范",   url: themes-engine4-0000002530591413,        status: legacy }
+  - { item: 主题测试审核规范,                url: harmonyos5-theme-test-0000002318301165, status: done, note: 5.0与6.0必做清单/引擎条款/情绪感知/场景感知全固化 }
+  - { item: 带货短视频,                      url: short-video-0000001212373900,           status: pending, note: 主题商店运营物料 }
+  - { item: 主题联盟,                        url: themes-developer-0000001151327367,      status: pending, note: 入驻/合作模式/结算 }
+  - { item: 华为主题服务协议,                url: protocol-0000001054239369,              status: pending }
+  - { item: 铃声,                            url: bell-0000001386428057,                  status: pending }
+  - { item: 鸿蒙电脑主题设计指导及规范,       url: harmony_pc-0000002817965681,            status: partial, note: "目录(lock/home/icons/skins/深色模式)已固化; PC细节待补" }
+  - { item: 平板主题设计指导及规范,           url: pad-themes-next-0000002472635166,       status: pending }
+  - { item: 主题音频规范,                    url: themes-audio-spec-introduction-0000002396466992, status: pending, note: 主题内置音效 }
+  - { item: 培训资源(设计规范PDF/培训视频),   url: other-files,                            status: pending }
+
+catalog_summary:
+  done: 9
+  partial: 8
+  pending: 16
+  legacy: 5
+  note: "legacy=旧版本规范, 按 meta 版本冲突规则不适用; pending 项按需逐个提取回填"
