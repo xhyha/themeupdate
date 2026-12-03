@@ -208,6 +208,11 @@ theme_studio_project:
     path: home/bj.png
     note: "静态桌面 3120×3120"
     video: "home/video_1080x2340.mp4 + video_1440x2208.mp4 + video_1148x2480.mp4 (H.264/H.265, 60fps)"
+    video_model_ab: |
+      A/B 实测 (2026-12-03, 同源图同运动词):
+        Wan2.2 TI2V 5B → 704×1280 锐利, 动作自然 ✓ (当前采用)
+        Wan2.2 14B I2V + LightX2V 4步LoRA → 输出偏移为704×1520, 画面模糊发灰 ✗
+      结论: 默认 5B; 14b 留 batch_video.py --model 14b 备用(需先修尺寸偏移再评估)
   aod:
     path: aod/bj.png
     note: "熄屏背景图 1080×744; 数字时钟数字 120×192 由系统绘制"
