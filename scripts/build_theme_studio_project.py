@@ -257,23 +257,50 @@ def build_dark():
 
 
 def write_weather_switch():
-    """场景壁纸切换参考 XML: 天气/季节变量名以 Theme Studio Pro 引擎文档为准"""
-    scenes = sorted(glob.glob(os.path.join(PROJECT, "home", "scenes", "*.png")))
-    if not scenes:
+    """场景壁纸切换脚本: 桌面<Wallpaper>位置, #weather_idx 枚举驱动"""
+    order = ["spring_sunny", "spring_rain", "summer_sunny", "summer_thunder",
+             "autumn_sunny", "autumn_foggy", "winter_snowy", "winter_clear"]
+    lines = ['<?xml version="1.0" encoding="utf-8"?>',
+             '<!-- 桌面<Wallpaper>场景切换脚本',
+             '     #weather_idx 枚举: 0春晴 1春雨 2夏晴 3夏雷 4秋晴 5秋雾 6冬雪 7冬晴',
+             '     变量名以 Theme Studio Pro 引擎文档为准 -->',
+             '<Wallpaper>']
+    for i, sid in enumerate(order):
+        if os.path.isfile(os.path.join(PROJECT, "home", "scenes",
+                                       f"{sid}_desktop_3120.png")):
+            lines.append(f'  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" '
+                         f'src="scenes/{sid}_desktop_3120.png" '
+                         f'visibility="eq(#weather_idx,{i})" />')
+    lines.append('</Wallpaper>')
+    if len(lines) > 5:
+        with open(os.path.join(PROJECT, "home", "weather_switch.xml"), "w",
+                  encoding="utf-8") as f:
+            f.write("\n".join(lines))
+        print(f"  home/weather_switch.xml ({len(lines)-5} 场景, Wallpaper 位置)")
+
+
+def write_charge_script():
+    """充电动效脚本: 快充 turbo.mp4 / 普通 charge.mp4 (官方原文语法)"""
+    sd = os.path.join(PROJECT, "skins", "charge")
+    turbo = os.path.isfile(os.path.join(sd, "turbo.mp4"))
+    charge = os.path.isfile(os.path.join(sd, "charge.mp4"))
+    if not (turbo or charge):
         return
     lines = ['<?xml version="1.0" encoding="utf-8"?>',
-             '<!-- 场景壁纸切换: 变量名/枚举值以 Theme Studio Pro 引擎文档为准,',
-             '     此处 weather_idx 为占位枚举: 0春晴 1春雨 2夏晴 3夏雷 4秋晴 5秋雾 6冬雪 7冬晴 -->',
-             '<HWTheme>']
-    for i, s in enumerate(scenes):
-        name = os.path.splitext(os.path.basename(s))[0]
-        vis = "eq(#weather_idx,%d)" % i if i else ""
-        lines.append(f'  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" '
-                     f'src="scenes/{os.path.basename(s)}" visibility="{vis or "true"}" />')
-    lines.append('</HWTheme>')
-    with open(os.path.join(PROJECT, "home", "weather_switch.xml"), "w", encoding="utf-8") as f:
+             '<!-- 充电动效: 官方语法原文; turbo_status=2 为快充 -->',
+             '<Charging>']
+    if turbo:
+        lines.append('  <Video name="video1" h="#h" looping="true" play="true" sound="0" '
+                     'src="turbo.mp4" scaleType="center_crop" isTransparent="true" '
+                     'visibility="eq(#turbo_status,2)" w="#w" />')
+    if charge:
+        lines.append('  <Video name="video2" h="#h" looping="true" play="true" sound="0" '
+                     'src="charge.mp4" scaleType="center_crop" isTransparent="true" '
+                     'visibility="ne(#turbo_status,2)" w="#w" />')
+    lines.append('</Charging>')
+    with open(os.path.join(sd, "charge.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
-    print(f"  home/weather_switch.xml ({len(scenes)} 场景)")
+    print(f"  skins/charge/charge.xml (turbo={turbo} charge={charge})")
 
 
 def build():
@@ -373,6 +400,13 @@ def build():
         print("  skins/earphone/earphone.mp4 (H264 2880×1792)")
     else:
         print("  [缺] skins/earphone/earphone.mp4")
+    for v in ("charge.mp4", "turbo.mp4"):
+        vp = os.path.join(HARMONY_ASSETS, v)
+        if os.path.isfile(vp):
+            cd = os.path.join(PROJECT, "skins", "charge")
+            os.makedirs(cd, exist_ok=True)
+            shutil.copy(vp, os.path.join(cd, v))
+    print("  skins/charge/: 视频" + ("charge+turbo" if os.path.isfile(os.path.join(HARMONY_ASSETS, "turbo.mp4")) else "charge"))
     copy_skin("charging_anim*.png", "skins/charge", "充电动效")
 
     # 播控中心 / 音量条 / 文件夹: 用通知中心背景同风格替代位, 后续单独生成
@@ -403,6 +437,7 @@ def build():
     if os.path.isfile(theme_video):
         shutil.copy(theme_video, os.path.join(pv, "preview.mp4"))
     print("  preview: cover.jpg + detail_0.jpg + preview.mp4")
+    write_charge_script()
     build_dark()
 
 

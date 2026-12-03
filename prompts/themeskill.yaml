@@ -265,9 +265,31 @@ mustdo_to_dir:
 legacy_hwt_structure_note: "hwt 由 Theme Studio Pro 打包产出; EMUI 兼容包见 git 历史 cf52a4c"
 
 # ============================================================
-# 4.5 主题引擎 XML 语法（官方 5.0升级6.0指导·原文摘录）
+# 4.5 主题引擎脚本规范（HarmonyOS 5.0+ 主题引擎规范·更新 2026-05-26）
 # ============================================================
 engine_xml_syntax:
+  spec_structure:
+    chapters: [引擎介绍, 应用位置, 2D基础动效, 2D高级动效]
+    nav_also: [3D高级动效]
+  app_positions:   # 脚本宿主位置(官方标签)
+    lockscreen: <Lockscreen>
+    wallpaper: <Wallpaper>
+    widget_fa: <Widget>          # 百变卡片
+  elements:
+    image: "<Image src x y w h scaleType(fill/center_crop) visibility>"
+    video: "<Video name looping play sound isTransparent src scaleType visibility w h>"
+    command: "<Command> 控制 visibility(true/false/toggle) 与 animation(play/stop)"
+    expression: "数字表达式<Expression> / 字符串表达式<StringExpression>"
+  animation_2d_basic:   # 2D基础动效五件套(官方标签)
+    - <AlphaAnimation>      透明度动画
+    - <PositionAnimation>   位移动画
+    - <RotationAnimation>   旋转动画
+    - <SizeAnimation>       缩放动画
+    - <FrameAnimation>      帧动画(多图序列)
+  variables:
+    canvas: "#w / #h 画布尺寸变量"
+    conditions: "visibility 支持 eq()/ne() 等条件表达式"
+    charging: "#turbo_status (2=快充)"
   image_fullbleed: '<Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="bj.png" />'
   video_charging: |
     <Video name="video1" h="#h" looping="true" play="true" sound="0" src="turbo.mp4"
@@ -280,6 +302,15 @@ engine_xml_syntax:
     - "#w/#h 为画布尺寸变量; visibility 支持条件表达式 eq()/ne()"
     - "充电动效: 快充(turbo_status=2)播 turbo.mp4, 普通充电播 charge.mp4, 静音循环"
     - "动态壁纸同样用 <Video>, 但审核规定不得无限循环(功耗), looping 慎用"
+    - "2D高级动效含元素动画/关键帧动画等, 属性细节待该章节逐页提取"
+
+# 主题工程实际携带的引擎脚本
+theme_scripts_inventory:
+  four_seasons:
+    - "home/weather_switch.xml — <Wallpaper> 场景切换, #weather_idx 0-7 驱动 8 张季节壁纸"
+    - "skins/charge/charge.xml — <Video> 快充/普通双路, turbo_status 条件切换"
+  panda_ski:
+    - "无脚本(静态主题); 充电视频可复用 four_seasons 生成链路后补挂 charge.xml"
 
 # ============================================================
 # 4.6 遮罩缩放规则（官方 5.0 规范·原文）
