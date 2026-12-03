@@ -364,7 +364,15 @@ def build():
     fa_cards()
     copy_skin("notification_bg*.png", "skins/notification", "通知中心")
     copy_skin("control_bg*.png", "skins/control_center", "控制中心")
-    copy_skin("earphone_popup*.png", "skins/earphone", "耳机弹窗")
+    copy_skin("earphone_popup_00001*.png", "skins/earphone", "耳机弹窗静态兜底")
+    ev = os.path.join(HARMONY_ASSETS, "earphone_popup.mp4")
+    if os.path.isfile(ev):
+        ed = os.path.join(PROJECT, "skins", "earphone")
+        os.makedirs(ed, exist_ok=True)
+        shutil.copy(ev, os.path.join(ed, "earphone.mp4"))
+        print("  skins/earphone/earphone.mp4 (H264 2880×1792)")
+    else:
+        print("  [缺] skins/earphone/earphone.mp4")
     copy_skin("charging_anim*.png", "skins/charge", "充电动效")
 
     # 播控中心 / 音量条 / 文件夹: 用通知中心背景同风格替代位, 后续单独生成

@@ -233,9 +233,11 @@ theme_studio_project:
     play_control: skins/play_control/bj.png
     volume: skins/volume/bj.png
     folder: skins/folder/bj.png
-    earphone: skins/earphone/bj.png
+    earphone:
+      video: "skins/earphone/earphone.mp4 (MP4, H.264, 2880×1792, 弹窗高度≥448px)"
+      fallback: skins/earphone/bj.png
     charge: skins/charge/bj.png
-    note: "引擎素材以 XML 引用: <Image src=\"bj.png\" x=0 y=0 w=#w h=#h scaleType=fill/>"
+    note: "引擎素材以 XML 引用: <Image src=\"bj.png\" x=0 y=0 w=#w h=#h scaleType=fill/>; 耳机弹窗为视频素材"
   preview:
     cover: preview/cover.jpg
     detail: preview/detail_0.jpg
@@ -326,7 +328,8 @@ per_item_spec:
     known:
       - "7 项必做: 控制中心/通知中心/播控中心/音量条/文件夹/耳机弹窗(+6.0充电动效)"
       - "素材经引擎 XML 引用(见 engine_xml_syntax); 背景命名 bj.png 为官方示例原文"
-    todo: 各换肤项的画布尺寸与组件安全区
+      - "耳机弹窗(Theme Studio Pro 实测): MP4 H.264 编码, 2880×1792, 弹窗高度≥448px"
+    todo: 其余换肤项的画布尺寸与组件安全区
   preview_预览文件:
     status: pending
     known:
