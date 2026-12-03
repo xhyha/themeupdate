@@ -2,12 +2,12 @@
 <!-- 场景壁纸切换: 变量名/枚举值以 Theme Studio Pro 引擎文档为准,
      此处 weather_idx 为占位枚举: 0春晴 1春雨 2夏晴 3夏雷 4秋晴 5秋雾 6冬雪 7冬晴 -->
 <HWTheme>
-  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/autumn_foggy_desktop_3120_00001_.png" visibility="true" />
-  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/autumn_sunny_desktop_3120_00001_.png" visibility="eq(#weather_idx,1)" />
-  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/spring_rain_desktop_3120_00001_.png" visibility="eq(#weather_idx,2)" />
-  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/spring_sunny_desktop_3120_00001_.png" visibility="eq(#weather_idx,3)" />
-  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/summer_sunny_desktop_3120_00001_.png" visibility="eq(#weather_idx,4)" />
-  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/summer_thunder_desktop_3120_00001_.png" visibility="eq(#weather_idx,5)" />
-  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/winter_clear_desktop_3120_00001_.png" visibility="eq(#weather_idx,6)" />
-  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/winter_snowy_desktop_3120_00001_.png" visibility="eq(#weather_idx,7)" />
+  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/autumn_foggy_desktop_3120.png" visibility="true" />
+  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/autumn_sunny_desktop_3120.png" visibility="eq(#weather_idx,1)" />
+  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/spring_rain_desktop_3120.png" visibility="eq(#weather_idx,2)" />
+  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/spring_sunny_desktop_3120.png" visibility="eq(#weather_idx,3)" />
+  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/summer_sunny_desktop_3120.png" visibility="eq(#weather_idx,4)" />
+  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/summer_thunder_desktop_3120.png" visibility="eq(#weather_idx,5)" />
+  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/winter_clear_desktop_3120.png" visibility="eq(#weather_idx,6)" />
+  <Image scaleType="fill" x="0" y="0" w="#w" h="#h" src="scenes/winter_snowy_desktop_3120.png" visibility="eq(#weather_idx,7)" />
 </HWTheme>

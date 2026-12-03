@@ -12,6 +12,7 @@
 """
 import argparse
 import glob
+import re
 import json
 import os
 from io import BytesIO
@@ -59,9 +60,17 @@ def main():
         print(f"没有找到壁纸 PNG：{args.input}")
         return
 
-    manifest = []
+    # 同名素材多版本时只保留最新(按修改时间), 版本号后缀剥离
+    latest = {}
     for f in files:
-        name = os.path.splitext(os.path.basename(f))[0]
+        base = os.path.splitext(os.path.basename(f))[0]
+        key = re.sub(r"_0000\d+_$", "", base)
+        prev = latest.get(key)
+        if prev is None or os.path.getmtime(f) > os.path.getmtime(prev[0]):
+            latest[key] = (f, base)
+    manifest = []
+    for key, (f, base) in sorted(latest.items()):
+        name = key
         if "_native" in name:
             continue
         low = name.lower()

@@ -10,9 +10,9 @@ negative: >
   三丽鸥风格，知名IP角色，迪士尼风格，超精细，8K，完美对称
 
 cards:
-  - id: spring_kite
+  - id: spring_dandelion
     size: [512, 512]
-    content: 春日樱花毛绒垂耳兔放小燕子风筝的方形小景，花瓣轻旋
+    content: 春日樱花毛绒垂耳兔追蒲公英绒球的方形小景，透明泡泡漂浮，花瓣轻旋
   - id: summer_beach
     size: [512, 512]
     content: 夏日蔚蓝海边毛绒小熊条纹泳圈的方形小景，海浪卷白边

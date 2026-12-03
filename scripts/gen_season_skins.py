@@ -6,6 +6,8 @@ import os
 import sys
 import time
 
+import argparse
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 import comfy_client as cc
 
@@ -43,8 +45,13 @@ def find(p, cls):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", default="")
+    only = ap.parse_args().only
     wall = json.load(open(os.path.join(ROOT, "workflows/api/wallpaper_mobile.json"), encoding="utf-8"))
     for label, prefix, prompt, neg in TASKS:
+        if only and label != only:
+            continue
         p = json.loads(json.dumps(wall))
         p[find(p, "TextEncodeQwenImage21")]["inputs"]["prompt"] = prompt
         p[find(p, "TextEncodeQwenImage21")]["inputs"]["negative_prompt"] = neg
