@@ -471,6 +471,16 @@ def build():
     copy_skin("notification_bg*.png", "skins/notification", "通知中心")
     copy_skin("control_bg*.png", "skins/control_center", "控制中心")
     copy_skin("earphone_popup_00001*.png", "skins/earphone", "耳机弹窗静态兜底")
+    # 耳机弹窗背景图(规格: 1440×1792 JPG ≤4MB; 弹窗高度≥448px)
+    ebj = os.path.join(HARMONY_ASSETS, f"earphone_bj_{THEME}.jpg")
+    if os.path.isfile(ebj):
+        ed = os.path.join(PROJECT, "skins", "earphone")
+        os.makedirs(ed, exist_ok=True)
+        shutil.copy(ebj, os.path.join(ed, "bj.jpg"))
+        old = os.path.join(ed, "bj.png")
+        if os.path.isfile(old):
+            os.remove(old)
+        print(f"  skins/earphone/bj.jpg (1440×1792, 主题定制)")
     ev = None
     ep_pref = {"lucky_champs": ["luckychamps_epopup*.mp4"],
                "sheep_year": ["sheepyear_epopup*.mp4"]}.get(THEME, [])
