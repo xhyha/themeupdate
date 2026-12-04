@@ -602,18 +602,22 @@ def build():
         os.makedirs(ed2, exist_ok=True)
         shutil.copy(ecg, os.path.join(ed2, "earphone_charge.mp4"))
     # 动态锁屏(视频主题)
-    lock_pref = {"lucky_champs": "luckychamps_lock",
-                 "sheep_year": "sheepyear_lock"}.get(THEME)
-    if lock_pref:
+    lock_src = {"lucky_champs": "luckychamps_lock",
+                "sheep_year": "sheepyear_lock"}.get(THEME)
+    lock_video = None
+    if lock_pref := lock_src:
         lv = sorted(glob.glob(os.path.join(ROOT, "output", "deliver_demo",
                                            "live_wallpaper", lock_pref + "*.mp4")),
                     key=os.path.getmtime)
-        if lv:
-            ld = os.path.join(PROJECT, "lock")
-            os.makedirs(ld, exist_ok=True)
-            video_wall(lv[-1], 1080, 2340, os.path.join(ld, "video_1080x2340.mp4"))
-        else:
-            print("  [缺] 动态锁屏视频源")
+        lock_video = lv[-1] if lv else None
+    elif THEME == "panda_ski":
+        lock_video = os.path.join(SKIER_ASSETS, "panda_ski_live.mp4")
+    if lock_video and os.path.isfile(lock_video):
+        ld = os.path.join(PROJECT, "lock")
+        os.makedirs(ld, exist_ok=True)
+        video_wall(lock_video, 1080, 2340, os.path.join(ld, "video_1080x2340.mp4"))
+    else:
+        print("  [缺] 动态锁屏视频源")
     print("  skins/charge/: 视频" + ("charge+turbo" if os.path.isfile(os.path.join(HARMONY_ASSETS, "turbo.mp4")) else "charge"))
     copy_skin("charging_anim*.png", "skins/charge", "充电动效")
 
