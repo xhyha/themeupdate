@@ -42,7 +42,9 @@ SPEC = {
     "lock_fallback": (3120, 3120),       # 锁屏兜底图
     "home_static": (3120, 3120),         # 静态桌面
     "home_video": [(1080, 2340), (1440, 2208), (1148, 2480)],  # 直板机/PuraX/两折叠, 60fps
-    "aod_bg": (1080, 744),               # 熄屏背景图
+    "aod_bg": (1080, 492),               # 熄屏背景图
+    "aod_digit": (120, 192),             # 数字时钟单个数字
+    "aod_colon": (48, 192),              # 冒号
     "aod_digit": (120, 192),             # 数字时钟数字(系统绘制)
     "fa_cell": 2275,                     # 百变卡片 2275px/格
     "fa_canvas": {"4x4": (9100, 9100), "2x4": (4550, 9100),
@@ -158,7 +160,7 @@ def wall_3120(src, dst):
 
 
 def aod_bg(src, dst):
-    """熄屏背景 1080×744: 长边适配后取中央横幅"""
+    """熄屏背景 1080×492: 长边适配后取中央横幅"""
     W, H = SPEC["aod_bg"]
     im = Image.open(src).convert("RGB")
     scale = W / im.width
@@ -166,6 +168,68 @@ def aod_bg(src, dst):
     top = (im.height - H) // 2
     im.crop((0, top, W, top + H)).save(dst, quality=92)
     print(f"  {os.path.relpath(dst, PROJECT)} {W}×{H}")
+
+
+def write_aod_digits():
+    """数字时钟: single_number_0..9.png (120×192) + single_colon.png (48×192)
+    奶白绒感数字+暖金描边+柔影, 透明底, 时钟可读性优先"""
+    from PIL import ImageFont
+    W, H = SPEC["aod_digit"]
+    font = ImageFont.truetype("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 148)
+    out = os.path.join(PROJECT, "aod")
+    os.makedirs(out, exist_ok=True)
+
+    def draw_digit(ch):
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.text((W // 2 + 3, H // 2 + 4), ch, font=font, anchor="mm",
+               fill=(30, 26, 20, 160))
+        d.text((W // 2, H // 2), ch, font=font, anchor="mm",
+               fill=(255, 250, 240, 255),
+               stroke_width=4, stroke_fill=(255, 196, 110, 255))
+        return im
+
+    for i in range(10):
+        draw_digit(str(i)).save(os.path.join(out, f"single_number_{i}.png"),
+                                optimize=True)
+    cw, chh = SPEC["aod_colon"]
+    im = Image.new("RGBA", (cw, chh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    r = 11
+    for cy in (chh // 3, chh * 2 // 3):
+        d.ellipse([cw//2 - r - 3, cy - r + 3, cw//2 + r + 3, cy + r + 3],
+                  fill=(30, 26, 20, 150))
+        d.ellipse([cw//2 - r, cy - r, cw//2 + r, cy + r],
+                  fill=(255, 250, 240, 255),
+                  outline=(255, 196, 110, 255), width=3)
+    im.save(os.path.join(out, "single_colon.png"), optimize=True)
+    print(f"  aod/single_number_0..9.png + single_colon.png ({W}×{H}, {cw}×{chh})")
+
+
+def write_aod_frames():
+    """帧动画组: 熄屏背景 + 星光闪烁变化 ×8 帧"""
+    src = os.path.join(PROJECT, "aod", "bj.png")
+    if not os.path.isfile(src):
+        return
+    import random
+    base = Image.open(src).convert("RGBA")
+    W, H = base.size
+    fd = os.path.join(PROJECT, "aod", "frames")
+    os.makedirs(fd, exist_ok=True)
+    random.seed(42)
+    stars = [(random.randint(40, W - 40), random.randint(30, H - 30),
+              random.randint(0, 7)) for _ in range(26)]
+    gold = [(255, 214, 130), (160, 240, 220), (255, 250, 240)]
+    for f in range(8):
+        im = base.copy()
+        d = ImageDraw.Draw(im, "RGBA")
+        for x, y, phase in stars:
+            a = 90 + int(70 * abs((f + phase) % 8 - 4) / 4)
+            r = 2 + (f + phase) % 3
+            d.ellipse([x - r, y - r, x + r, y + r],
+                      fill=gold[(phase + f) % 3] + (a,))
+        im.convert("RGB").save(os.path.join(fd, f"frame_{f+1:03d}.png"), optimize=True)
+    print(f"  aod/frames/: 帧动画 ×8 (星光呼吸循环)")
 
 
 def video_wall(src, w, h, dst):
@@ -440,6 +504,8 @@ def build():
     if aod_hits:
         os.makedirs(os.path.join(PROJECT, "aod"), exist_ok=True)
         aod_bg(aod_hits[0], os.path.join(PROJECT, "aod", "bj.png"))
+        write_aod_digits()
+        write_aod_frames()
     else:
         print("  [缺] 熄屏显示背景")
 

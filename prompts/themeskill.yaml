@@ -255,7 +255,13 @@ theme_studio_project:
       - "成品循环素材若尾段漂移, 截取前段黄金区重编码"
   aod:
     path: aod/bj.png
-    note: "熄屏背景图 1080×744; 数字时钟数字 120×192 由系统绘制"
+    note: "熄屏背景图 PNG 1080×492 (2026-12-04 更新口径, 原744废弃); 通常为一组帧动画图片"
+    digit_clock:
+      format: PNG
+      digit_size: 120×192
+      digit_naming: "single_number_x.png (x=0..9)"
+      colon: "single_colon.png (48×192)"
+    frames: "帧动画版: aod/frames/ 一组连续帧 PNG (命名以官方文档为准)"
   fa:
     path: fa/
     sizes:
@@ -288,7 +294,7 @@ theme_studio_project:
 
 # 官方必做设计项与目录的对应
 mustdo_to_dir:
-  熄屏显示: "aod/bj.png (1080×744) + 数字时钟数字120×192系统绘制"
+  熄屏显示: "aod/bj.png (1080×492) + single_number_x.png 数字×10 + single_colon.png"
   锁屏: "lock/bj.png (3120×3120 兜底图)"
   桌面: "home/bj.png (3120×3120) + home/video_*.mp4 ×3 60fps"
   图标93: "icons/{pkg}/foreground+background + 三方模板 + ic_deskclock_*"
@@ -391,11 +397,11 @@ per_item_spec:
       - "工程产出: home/bj.png (3120²) + home/video_{w}x{h}.mp4 ×3"
   aod_熄屏显示:
     status: verified   # 来源: Theme Studio Pro 实测
-    digit_clock: "数字时钟数字尺寸 120×192px (系统绘制, 素材无需画数字)"
-    background: "熄屏背景图 1080×744"
+    digit_clock: "数字时钟 PNG 120×192 single_number_0..9.png + 冒号 48×192 single_colon.png (主题素材, 非系统绘制)"
+    background: "熄屏背景图 PNG 1080×492 (常为一组帧动画)"
     known:
       - "深色底+低亮度荧光元素; 中央信息区(时间/日期)留白避开"
-      - "工程产出: aod/bj.png 1080×744"
+      - "工程产出: aod/bj.png 1080×492 + 数字时钟10数字+冒号 + 帧动画组"
   icons_图标:
     status: verified
     detail: 见 official_icons_static_36 / official_icons_realtime_3 / third_party_icons_54 / layered_icon_spec / icon_mask_rule
@@ -527,7 +533,7 @@ theme_center_catalog:
   - { item: "手机/折叠屏/平板主题规范区别(5.0+)", url: differences-themes-next-0000002505040489, status: done }
   - { item: "手机/折叠屏/平板主题规范区别(4.x)",  url: differences-themes-0000001103278304,  status: legacy }
   - { item: 表盘主题,                        url: watchface-0000001054571181,             status: done }
-  - { item: 熄屏显示,                        url: aod-0000001054371157,                   status: partial, note: "Pro实测尺寸已固化(背景1080×744/数字120×192); 设计细节待补" }
+  - { item: 熄屏显示,                        url: aod-0000001054371157,                   status: partial, note: "背景1080×492/数字120×192/冒号48×192/single_number_x命名 已固化; 设计细节待补" }
   - { item: 百变卡片,                        url: themes-fa-0000002371591588,             status: partial, note: "Pro实测尺寸已固化(2275px/格四画布); 交互细节待补" }
   - { item: 图标,                            url: icons-0000002632507364,                 status: done, note: 93清单/包名/分层全固化 }
   - { item: 图标设计指南(系统图标),           url: icons_designguide_scope_sysicons-0000002801345791, status: partial, note: 分层素材规格已固化 }
