@@ -349,6 +349,9 @@ theme_scripts_inventory:
   four_seasons:
     - "home/weather_switch.xml — <Wallpaper> 场景切换, #weather_idx 0-7 驱动 8 张季节壁纸"
     - "skins/charge/charge.xml — <Video> 快充/普通双路, turbo_status 条件切换"
+  sheep_year:
+    - "home/interactive_desktop.xml — <CommonWallpaper> 双击 → 红包金雨庆祝层"
+    - "skins/charge/charge.xml — <Video> 快充/普通双路(灯笼电池动画)"
   panda_ski:
     - "无脚本(静态主题); 充电视频可复用 four_seasons 生成链路后补挂 charge.xml"
 
