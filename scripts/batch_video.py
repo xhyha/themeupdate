@@ -63,16 +63,30 @@ def find(prompt, cls, idx=0):
     return hits[idx] if len(hits) > idx else None
 
 
-def stage_image(path):
-    """把图片放进 ComfyUI/input，返回 LoadImage 可用的文件名。"""
-    path = os.path.abspath(path)
-    if not os.path.isfile(path):
-        raise FileNotFoundError(path)
+def stage_image(path, width=None, height=None):
+    """拷贝首帧到 ComfyUI/input; 给定 width/height 时按目标宽高比居中裁切,
+    避免 WanImageToVideo 自行裁切导致构图错位"""
+    import shutil
+    from PIL import Image as PILImage
     os.makedirs(INPUT_DIR, exist_ok=True)
     name = "theme_source_" + os.path.basename(path).replace(" ", "_")
     dst = os.path.join(INPUT_DIR, name)
-    if os.path.abspath(path) != os.path.abspath(dst):
-        shutil.copy2(path, dst)
+    if width and height:
+        im = PILImage.open(path).convert("RGB")
+        target = width / height
+        w, h = im.size
+        cur = w / h
+        if abs(cur - target) > 0.01:
+            if cur > target:   # 过宽 → 裁两侧
+                nw = int(h * target)
+                box = ((w - nw) // 2, 0, (w + nw) // 2, h)
+            else:              # 过高 → 裁上下
+                nh = int(w / target)
+                box = (0, (h - nh) // 2, w, (h + nh) // 2)
+            im = im.crop(box)
+        im.save(dst, quality=95)
+        return name
+    shutil.copy(path, dst)
     return name
 
 
@@ -120,7 +134,7 @@ def main():
     encs.sort(key=lambda x: int(x))
     save = find(prompt, "SaveVideo")
 
-    prompt[img]["inputs"]["image"] = stage_image(args.image)
+    prompt[img]["inputs"]["image"] = stage_image(args.image, args.width, args.height)
     prompt[lat]["inputs"].update(width=args.width, height=args.height,
                                  length=args.length, batch_size=1)
     prompt[encs[0]]["inputs"]["text"] = args.prompt
