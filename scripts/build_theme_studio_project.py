@@ -18,6 +18,7 @@
 import glob
 import json
 import os
+import random
 import shutil
 import subprocess
 import sys
@@ -388,11 +389,14 @@ SEASON_SCENES = ["spring_sunny", "spring_rain", "summer_sunny", "summer_thunder"
 def write_interactive_script():
     """可交互桌面<CommonWallpaper>: 双击空白处触发庆祝层(参考实现,
        事件属性名以主题引擎文档为准)"""
-    confetti = os.path.join(PROJECT, "home", "confetti.png")
-    scene = ("scenes/champ_podium_desktop_3120.png"
-             if THEME == "lucky_champs"
-             else "scenes/sheep_lantern_desktop_3120.png")
-    if not os.path.isfile(confetti) or \
+    confetti = {"lucky_champs": "confetti.png", "sheep_year": "confetti.png",
+                "panda_ski": "snow_burst.png"}.get(THEME)
+    scene = {"lucky_champs": "scenes/champ_podium_desktop_3120.png",
+             "sheep_year": "scenes/sheep_lantern_desktop_3120.png",
+             "panda_ski": "bj.png"}.get(THEME)
+    if confetti is None:
+        return
+    if not os.path.isfile(os.path.join(PROJECT, "home", confetti)) or \
        not os.path.isfile(os.path.join(PROJECT, "home", scene)):
         return
     xml = f"""<?xml version="1.0" encoding="utf-8"?>
@@ -401,7 +405,7 @@ def write_interactive_script():
 <CommonWallpaper>
   <Image scaleType="fill" x="0" y="0" w="#w" h="#h"
          src="{scene}" visibility="true" />
-  <Image name="confetti" x="0" y="0" w="#w" h="#h" src="confetti.png"
+  <Image name="confetti" x="0" y="0" w="#w" h="#h" src="{confetti}"
          visibility="false" />
   <Command target="confetti" property="visibility" value="toggle"
            event="dblclick" />
@@ -477,8 +481,6 @@ def build():
 
     if THEME == "four_seasons":
         write_weather_switch()
-    if THEME in ("lucky_champs", "sheep_year"):
-        write_interactive_script()
 
     if THEME == "panda_ski":
         live = os.path.join(SKIER_ASSETS, "panda_ski_live.mp4")
@@ -511,9 +513,21 @@ def build():
 
     fa_cards()
 
-    # 可交互桌面: 双击触发庆祝层(冠军=彩带 / 羊年=红包金雨)
+    # 可交互桌面: 双击触发庆祝层(冠军=彩带 / 羊年=红包金雨 / 滑雪=雪花爆发)
+    if THEME == "panda_ski":
+        hd0 = os.path.join(PROJECT, "home")
+        os.makedirs(hd0, exist_ok=True)
+        snow = Image.new("RGBA", (1080, 2340), (0, 0, 0, 0))
+        sdw = ImageDraw.Draw(snow)
+        random.seed(11)
+        for _ in range(180):
+            x, y = random.randint(0, 1060), random.randint(0, 2320)
+            r = random.randint(3, 16)
+            sdw.ellipse([x, y, x + r * 2, y + r * 2],
+                        fill=(255, 255, 255, random.randint(120, 220)))
+        snow.save(os.path.join(hd0, "snow_burst.png"), optimize=True)
+        print("  home/snow_burst.png (雪花爆发层)")
     if THEME in ("lucky_champs", "sheep_year"):
-        import random
         hd = os.path.join(PROJECT, "home")
         os.makedirs(hd, exist_ok=True)
         conf = Image.new("RGBA", (1080, 2340), (0, 0, 0, 0))
@@ -632,6 +646,7 @@ def build():
         shutil.copy(theme_video, os.path.join(pv, "preview.mp4"))
     print("  preview: cover.jpg + detail_0.jpg + preview.mp4")
     write_charge_script()
+    write_interactive_script()
     build_dark()
 
 
