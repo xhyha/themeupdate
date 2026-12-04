@@ -393,7 +393,7 @@ def write_interactive_script():
                 "panda_ski": "snow_burst.png"}.get(THEME)
     scene = {"lucky_champs": "scenes/champ_podium_desktop_3120.png",
              "sheep_year": "scenes/sheep_lantern_desktop_3120.png",
-             "panda_ski": "bj.png"}.get(THEME)
+             "panda_ski": "bj.jpg"}.get(THEME)
     if confetti is None:
         return
     if not os.path.isfile(os.path.join(PROJECT, "home", confetti)) or \
@@ -443,8 +443,8 @@ def build():
 
     if THEME == "panda_ski":
         wall_sources = [
-            ("home/bj.png", os.path.join(SKIER_ASSETS, "panda_wall_desktop*.png")),
-            ("lock/bj.png", os.path.join(SKIER_ASSETS, "panda_wall_mobile*.png")),
+            ("home/bj.jpg", os.path.join(SKIER_ASSETS, "panda_wall_desktop*.png")),
+            ("lock/bj.jpg", os.path.join(SKIER_ASSETS, "panda_wall_mobile*.png")),
         ]
     else:
         # 场景主题: 门面场景作兜底, 全部场景入 home/scenes/
@@ -462,8 +462,8 @@ def build():
             front = sorted(glob.glob(os.path.join(WALLS, f"{front_id}_desktop_*.jpg")))
             home_src = front[0] if front else scenes[0]
             lock_src = home_src.replace("_desktop_3120_", "_mobile_1080x2340_")
-            wall_sources.append(("home/bj.png", home_src))
-            wall_sources.append(("lock/bj.png", lock_src))
+            wall_sources.append(("home/bj.jpg", home_src))
+            wall_sources.append(("lock/bj.jpg", lock_src))
             sd = os.path.join(PROJECT, "home", "scenes")
             os.makedirs(sd, exist_ok=True)
             for s in scenes:
@@ -551,16 +551,19 @@ def build():
     copy_skin("notification_bg*.png", "skins/notification", "通知中心")
     copy_skin("control_bg*.png", "skins/control_center", "控制中心")
     copy_skin("earphone_popup_00001*.png", "skins/earphone", "耳机弹窗静态兜底")
-    # 耳机弹窗背景图(规格: 1440×1792 JPG ≤4MB; 弹窗高度≥448px)
-    ebj = os.path.join(HARMONY_ASSETS, f"earphone_bj_{THEME}.jpg")
+    # 耳机弹窗背景图(规格: PNG 1440×1792 ≤4MB; 弹窗高度≥448px)
+    ebj = os.path.join(HARMONY_ASSETS, f"earphone_bj_{THEME}.png")
     if os.path.isfile(ebj):
         ed = os.path.join(PROJECT, "skins", "earphone")
         os.makedirs(ed, exist_ok=True)
-        shutil.copy(ebj, os.path.join(ed, "bj.jpg"))
-        old = os.path.join(ed, "bj.png")
-        if os.path.isfile(old):
-            os.remove(old)
-        print(f"  skins/earphone/bj.jpg (1440×1792, 主题定制)")
+        shutil.copy(ebj, os.path.join(ed, "bj.png"))
+        for old in ("bj.jpg", "bj.png"):
+            fp = os.path.join(ed, old)
+            if old == "bj.png" and os.path.isfile(fp):
+                continue
+            if os.path.isfile(fp):
+                os.remove(fp)
+        print(f"  skins/earphone/bj.png (PNG 1440×1792, 主题定制)")
     ev = None
     ep_pref = {"lucky_champs": ["luckychamps_epopup*.mp4"],
                "sheep_year": ["sheepyear_epopup*.mp4"]}.get(THEME, [])
@@ -652,6 +655,10 @@ def build():
     write_charge_script()
     write_interactive_script()
     build_dark()
+    # 官方对齐重构(icons三分目录 + aod官方包镜像 + lock/home JPG兜底): 必须最后执行
+    restructure_home_lock_earphone()
+    restructure_icons()
+    restructure_aod()
 
 
 if __name__ == "__main__":
