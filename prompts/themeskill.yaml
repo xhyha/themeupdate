@@ -202,6 +202,12 @@ third_party_icons_54:
 # 3. 分层图标规格（HarmonyOS 5.0 官方要求·重要变更）
 # ============================================================
 layered_icon_spec:
+  layout:
+    app: "icons/app/ — 三方APP图标, {pkg}_fg.png + {pkg}_bg.png"
+    static: "icons/static/ — 39个系统静态图标, 同命名"
+    realtime: "icons/realtime/ — 实时图标(背板bg/表盘dial/时针hour/分针minute/秒针second)"
+    template: "icons/app/ 保留三方模板三件套 background/foreground/icon_mask (512×512 官方口径)"
+  limits: "图标单文件 ≤500KB PNG 256×256; 畅连/玩机技巧/华为商城/华为视频保留官方中心元素"
 
   layout:
     app: "icons/app/ — 三方APP图标, {pkg}_fg.png + {pkg}_bg.png"
