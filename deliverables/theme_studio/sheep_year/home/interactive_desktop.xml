@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 可交互桌面<CommonWallpaper>: 桌面空白处双击 → 触发庆祝动效层
+     事件绑定属性名以主题引擎文档为准 (dblclick 事件为参考写法) -->
+<CommonWallpaper>
+  <Image scaleType="fill" x="0" y="0" w="#w" h="#h"
+         src="scenes/sheep_lantern_desktop_3120.png" visibility="true" />
+  <Image name="confetti" x="0" y="0" w="#w" h="#h" src="confetti.png"
+         visibility="false" />
+  <Command target="confetti" property="visibility" value="toggle"
+           event="dblclick" />
+</CommonWallpaper>
