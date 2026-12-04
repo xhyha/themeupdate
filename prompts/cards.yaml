@@ -1,7 +1,7 @@
-# 百变卡片提示词包（喜气羊羊 · 羊年吉祥 · 手工针毡）
+# 百变卡片提示词包（萌运羊羊 · 可爱好运 · 手工针毡）
 
 style: |
-  喜气羊羊毛绒手作风格桌面服务卡片，{content}。
+  萌运羊羊毛绒手作风格桌面服务卡片，{content}。
   手工针毡羊毛毡质感，毡面细密纤维，细微针脚，形态略不对称带手作温度，
   柔和窗光浅景深，颜色温柔低饱和，边缘微微起毡。圆角构图，无文字，无水印。
 
@@ -10,15 +10,15 @@ negative: >
   三丽鸥风格，知名IP角色，迪士尼风格，超精细，8K，完美对称，多只动物堆叠
 
 cards:
-  - id: sheep_lantern_card
+  - id: mengyun_koi_card
     size: [512, 512]
-    content: 圆滚滚毛绒小绵羊提红灯笼站在梅枝下的方形小景，花瓣轻落
-  - id: sheep_lion_card
+    content: 毛绒小绵羊与锦鲤纸鸢的方形小景，四叶草星星漂浮
+  - id: mengyun_clover_card
     size: [512, 512]
-    content: 两只毛绒小绵羊举金红狮子头舞狮的方形小景，红绸翻飞
-  - id: sheep_gold_card
+    content: 毛绒小绵羊趴在四叶草原野数幸运草的方形小景，风车转动
+  - id: mengyun_star_card
     size: [512, 512]
-    content: 毛绒小绵羊坐金元宝堆上的方形小景，铜钱与彩带缓落
-  - id: sheep_fireworks_card
+    content: 毛绒小绵羊仰望三颗金流星的方形小景，尾迹飘带轻摆
+  - id: mengyun_daruma_card
     size: [512, 512]
-    content: 雪夜毛绒小绵羊挥烟花棒的方形小景，烟花与金色火花绽放
+    content: 毛绒小绵羊给达摩娃娃点睛的方形小景，金粉粒子飘落

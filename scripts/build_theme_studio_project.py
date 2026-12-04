@@ -19,6 +19,7 @@ import glob
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -212,7 +213,6 @@ def write_aod_frames():
     src = os.path.join(PROJECT, "aod", "bj.png")
     if not os.path.isfile(src):
         return
-    import random
     base = Image.open(src).convert("RGBA")
     W, H = base.size
     fd = os.path.join(PROJECT, "aod", "frames")
@@ -248,7 +248,13 @@ def fa_cards():
     """百变卡片: 2275px/格 × {4x4,2x4,2x2,1x2}, 画稿等比居中于透明画布"""
     out = os.path.join(PROJECT, "fa")
     os.makedirs(out, exist_ok=True)
-    arts = sorted(glob.glob(os.path.join(CARDS, "*.png")))
+    pref = {"sheep_mengyun": "mengyun_", "lucky_champs": "champ_"}.get(THEME)
+    all_cards = sorted(glob.glob(os.path.join(CARDS, "*.png")))
+    if pref:
+        themed = [c for c in all_cards if os.path.basename(c).startswith(pref)]
+        arts = themed or all_cards
+    else:
+        arts = all_cards
     if not arts:
         print("  [缺] 百变卡片画稿")
         return
@@ -377,11 +383,16 @@ THEME_META_MAP = {
                      "style": "毛绒运动好运手工针毡"},
     "sheep_year": {"title": "喜气羊羊", "title_en": "LuckySheep",
                    "style": "羊年新春毛绒"},
+    "sheep_mengyun": {"title": "萌运羊羊", "title_en": "MengYunSheep",
+                      "style": "可爱好运毛绒"},
 }
 CHAMP_SCENES = ["champ_koi", "champ_track", "champ_pool", "champ_court",
                 "champ_skate", "champ_bball", "champ_slalom", "champ_podium"]
 SHEEP_SCENES = ["sheep_lantern", "sheep_lion", "sheep_fireworks", "sheep_redpacket",
                 "sheep_knot", "sheep_goldcoin", "sheep_snowball", "sheep_reunion"]
+MENGYUN_SCENES = ["mengyun_fortune", "mengyun_clover", "mengyun_persimmon",
+                  "mengyun_star", "mengyun_daruma", "mengyun_cloud",
+                  "mengyun_koi_pond", "mengyun_windmill"]
 SEASON_SCENES = ["spring_sunny", "spring_rain", "summer_sunny", "summer_thunder",
                  "autumn_sunny", "autumn_foggy", "winter_snowy", "winter_clear"]
 
@@ -390,10 +401,12 @@ def write_interactive_script():
     """可交互桌面<CommonWallpaper>: 双击空白处触发庆祝层(参考实现,
        事件属性名以主题引擎文档为准)"""
     confetti = {"lucky_champs": "confetti.png", "sheep_year": "confetti.png",
-                "panda_ski": "snow_burst.png"}.get(THEME)
+                "panda_ski": "snow_burst.png",
+                "sheep_mengyun": "petal_burst.png"}.get(THEME)
     scene = {"lucky_champs": "scenes/champ_podium_desktop_3120.png",
              "sheep_year": "scenes/sheep_lantern_desktop_3120.png",
-             "panda_ski": "bj.jpg"}.get(THEME)
+             "panda_ski": "bj.jpg",
+             "sheep_mengyun": "scenes/mengyun_fortune_desktop_3120.png"}.get(THEME)
     if confetti is None:
         return
     if not os.path.isfile(os.path.join(PROJECT, "home", confetti)) or \
@@ -449,7 +462,8 @@ def build():
     else:
         # 场景主题: 门面场景作兜底, 全部场景入 home/scenes/
         scene_ids = SHEEP_SCENES if THEME == "sheep_year" else \
-            (CHAMP_SCENES if THEME == "lucky_champs" else SEASON_SCENES)
+            (MENGYUN_SCENES if THEME == "sheep_mengyun" else \
+             (CHAMP_SCENES if THEME == "lucky_champs" else SEASON_SCENES))
         scenes = []
         for sid in scene_ids:
             hits = sorted(glob.glob(os.path.join(WALLS, f"{sid}_desktop_*.jpg")))
@@ -458,7 +472,8 @@ def build():
         wall_sources = []
         if scenes:
             front_id = {"lucky_champs": "champ_koi",
-                        "sheep_year": "sheep_lantern"}.get(THEME, "spring_sunny")
+                        "sheep_year": "sheep_lantern",
+                        "sheep_mengyun": "mengyun_fortune"}.get(THEME, "spring_sunny")
             front = sorted(glob.glob(os.path.join(WALLS, f"{front_id}_desktop_*.jpg")))
             home_src = front[0] if front else scenes[0]
             lock_src = home_src.replace("_desktop_3120_", "_mobile_1080x2340_")
@@ -467,8 +482,8 @@ def build():
             sd = os.path.join(PROJECT, "home", "scenes")
             os.makedirs(sd, exist_ok=True)
             for s in scenes:
-                dst = os.path.join(sd, os.path.basename(s).replace(".jpg", ".png"))
-                shutil.copy(s, dst)
+                clean = re.sub(r"_0000\d+_$", "", os.path.splitext(os.path.basename(s))[0])
+                shutil.copy(s, os.path.join(sd, clean + ".png"))
             print(f"  home/scenes/: {len(scenes)} 张场景壁纸")
 
     for dst, pattern in wall_sources:
@@ -486,7 +501,8 @@ def build():
         live = os.path.join(SKIER_ASSETS, "panda_ski_live.mp4")
     else:
         pref = {"lucky_champs": "luckychamps_koi",
-                "sheep_year": "sheepyear_lantern"}.get(THEME, "")
+                "sheep_year": "sheepyear_lantern",
+                "sheep_mengyun": "mengyun_fortune"}.get(THEME, "")
         cands = sorted(glob.glob(os.path.join(ROOT, "output", "deliver_demo",
                                               "live_wallpaper", "*.mp4")),
                        key=os.path.getmtime)
@@ -513,7 +529,21 @@ def build():
 
     fa_cards()
 
-    # 可交互桌面: 双击触发庆祝层(冠军=彩带 / 羊年=红包金雨 / 滑雪=雪花爆发)
+    # 可交互桌面: 双击触发庆祝层(冠军=彩带 / 羊年=红包金雨 / 滑雪=雪花爆发 / 萌运=花瓣星雨)
+    if THEME == "sheep_mengyun":
+        hd3 = os.path.join(PROJECT, "home")
+        os.makedirs(hd3, exist_ok=True)
+        petal = Image.new("RGBA", (1080, 2340), (0, 0, 0, 0))
+        pd = ImageDraw.Draw(petal)
+        random.seed(33)
+        pcols = [(255, 183, 197), (144, 214, 152), (255, 214, 130), (255, 250, 240)]
+        for _ in range(150):
+            x, y = random.randint(0, 1040), random.randint(0, 2300)
+            w2, h2 = random.randint(10, 26), random.randint(8, 18)
+            pd.ellipse([x, y, x + w2, y + h2],
+                       fill=pcols[random.randint(0, 3)] + (random.randint(140, 220),))
+        petal.save(os.path.join(hd3, "petal_burst.png"), optimize=True)
+        print("  home/petal_burst.png (花瓣星雨层)")
     if THEME == "panda_ski":
         hd0 = os.path.join(PROJECT, "home")
         os.makedirs(hd0, exist_ok=True)
@@ -566,7 +596,8 @@ def build():
         print(f"  skins/earphone/bj.png (PNG 1440×1792, 主题定制)")
     ev = None
     ep_pref = {"lucky_champs": ["luckychamps_epopup*.mp4"],
-               "sheep_year": ["sheepyear_epopup*.mp4"]}.get(THEME, [])
+               "sheep_year": ["sheepyear_epopup*.mp4"],
+               "sheep_mengyun": ["mengyun_epopup*.mp4"]}.get(THEME, [])
     for cand in ep_pref + ["earphone_popup.mp4"]:
         hits = sorted(glob.glob(os.path.join(HARMONY_ASSETS, cand)))
         if hits:
@@ -581,7 +612,8 @@ def build():
         print("  [缺] skins/earphone/earphone.mp4")
     ec = None
     ec_pref = {"lucky_champs": ["luckychamps_echarge*.mp4"],
-               "sheep_year": ["sheepyear_echarge*.mp4"]}.get(THEME, [])
+               "sheep_year": ["sheepyear_echarge*.mp4"],
+               "sheep_mengyun": ["mengyun_echarge*.mp4"]}.get(THEME, [])
     for cand in ec_pref + ["earphone_charge.mp4"]:
         hits = sorted(glob.glob(os.path.join(HARMONY_ASSETS, cand)))
         if hits:
@@ -606,7 +638,9 @@ def build():
         shutil.copy(ecg, os.path.join(ed2, "earphone_charge.mp4"))
     # 动态锁屏(视频主题)
     lock_src = {"lucky_champs": "luckychamps_lock",
-                "sheep_year": "sheepyear_lock"}.get(THEME)
+                "sheep_year": "sheepyear_lock",
+                "sheep_mengyun": "mengyun_star_lock"}.get(THEME)
+
     lock_video = None
     if lock_pref := lock_src:
         lv = sorted(glob.glob(os.path.join(ROOT, "output", "deliver_demo",
@@ -656,9 +690,9 @@ def build():
     write_interactive_script()
     build_dark()
     # 官方对齐重构(icons三分目录 + aod官方包镜像 + lock/home JPG兜底): 必须最后执行
-    restructure_home_lock_earphone()
-    restructure_icons()
-    restructure_aod()
+    subprocess.run([sys.executable,
+                    os.path.join(ROOT, "scripts", "restructure_icons_aod.py"), THEME],
+                   check=False)
 
 
 if __name__ == "__main__":
