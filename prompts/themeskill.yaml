@@ -202,6 +202,13 @@ third_party_icons_54:
 # 3. 分层图标规格（HarmonyOS 5.0 官方要求·重要变更）
 # ============================================================
 layered_icon_spec:
+
+  layout:
+    app: "icons/app/ — 三方APP图标, {pkg}_fg.png + {pkg}_bg.png"
+    static: "icons/static/ — 39个系统静态图标, 同命名"
+    realtime: "icons/realtime/ — 实时图标(背板bg/表盘dial/时针hour/分针minute/秒针second)"
+    template: "icons/app/ 保留三方模板三件套 background/foreground/icon_mask (512×512 官方口径)"
+  limits: "单文件 ≤500KB; 畅连/玩机技巧/华为商城/华为视频保留官方中心元素"
   system_icons:
     foreground: "PNG, 每个系统图标必须重新绘制"
     background: "WEBP/PNG"
@@ -254,14 +261,22 @@ theme_studio_project:
       - "运动词以『保持静止/纹丝不动/原地闪烁』优先, 避免『跃/游/冲』等触发大幅位移动词"
       - "成品循环素材若尾段漂移, 截取前段黄金区重编码"
   aod:
-    path: aod/bj.png
-    note: "熄屏背景图 PNG 1080×492 (2026-12-04 更新口径, 原744废弃); 通常为一组帧动画图片"
+    official_mirror: |
+      description.xml (formatType=3, AOD专用包)
+      com.huawei.aod/res/drawable-xxhdpi/
+        single_number_0..9.png (120×192) + single_colon.png (48×192)
+        dual_number_0..9.png (72×147) + dual_colon.png (24×147)
+        digit_bg.png (1080×744, 官方样包口径)
+        dynamic_0..N.png (810×744 帧动画, 官方命名)
+      preview/ cover_aod.jpg (1080×1920) + preview_aod_0/1.jpg (1080×2160)
+    bj: "aod/bj.png 1080×492 (2026-12-04 用户口径, 与官方744并存)"
+    bj: "aod/bj.png 1080×492 (2026-12-04 用户口径, 与官方744并存)"
+    frames: "aod/frames/ 工程帧动画(1080×492)"
     digit_clock:
       format: PNG
       digit_size: 120×192
       digit_naming: "single_number_x.png (x=0..9)"
       colon: "single_colon.png (48×192)"
-    frames: "帧动画版: aod/frames/ 一组连续帧 PNG (命名以官方文档为准)"
   fa:
     path: fa/
     sizes:
@@ -281,7 +296,7 @@ theme_studio_project:
     folder: skins/folder/bj.png
     earphone:
       video: "skins/earphone/earphone.mp4 (MP4, H.264, 2880×1792, ≤30fps, ≤4MB, 弹窗高度≥448px)"
-      background: "skins/earphone/bj.jpg (1440×1792, ≤4MB, 弹窗高度≥448px)"
+      background: "skins/earphone/bj.png (PNG 1440×1792, ≤4MB, 弹窗高度≥448px)"
       fallback: skins/earphone/bj.png
     note: "耳机弹窗视频与背景图均为必做; 尺寸/大小限制为 Theme Studio Pro 实测规格"
     charge: skins/charge/bj.png
