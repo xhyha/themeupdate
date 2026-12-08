@@ -251,6 +251,7 @@ theme_studio_project:
     naming_rule: "目录名 = 官方鸿蒙包名(com.tencent.wechat); 包名未核实的候补以 app_id 命名目录"
   lock:
     path: lock/bj.png
+    video: "lock/video_1080x2340.mp4 动态锁屏 (H.264 · ≤60fps · 时长≤20s · ≤25MB)"
     note: "锁屏兜底图 3120×3120"
   home:
     path: home/bj.png
@@ -316,7 +317,7 @@ theme_studio_project:
 # 官方必做设计项与目录的对应
 mustdo_to_dir:
   熄屏显示: "aod/bj.png (1080×492) + single_number_x.png 数字×10 + single_colon.png"
-  锁屏: "lock/bj.png (3120×3120 兜底图)"
+  锁屏: "lock/bj.jpg (3120×3120 兜底) + lock/video_1080x2340.mp4 动态锁屏 ≤25MB"
   桌面: "home/bj.png (3120×3120) + home/video_*.mp4 ×3 60fps"
   图标93: "icons/{pkg}/foreground+background + 三方模板 + ic_deskclock_*"
   控制中心: skins/control_center/bj.png
@@ -403,7 +404,7 @@ per_item_spec:
     fallback_image: "锁屏兜底图 3120×3120"
     known:
       - "审核: 锁屏图片动画清晰流畅; 双指捏合切换主题不得黑屏"
-      - "工程产出: lock/bj.png 3120×3120"
+      - "工程产出: lock/bj.jpg 3120×3120 兜底 + lock/video_1080x2340.mp4 动态锁屏 ≤25MB"
   home_桌面:
     status: verified   # 来源: Theme Studio Pro 实测
     static: "静态桌面壁纸 3120×3120"
