@@ -254,8 +254,8 @@ theme_studio_project:
     video: "lock/video_1080x2340.mp4 动态锁屏 (H.264 · ≤60fps · 时长≤20s · ≤25MB)"
     note: "锁屏兜底图 3120×3120"
   home:
-    path: home/bj.png
-    note: "静态桌面 3120×3120"
+    path: home/bj.jpg
+    note: "静态桌面 3120×3120 JPG ≤3MB; scenes/ 场景壁纸 JPG 每张≤10MB (摄影类不伪装PNG)"
     video: "home/video_1080x2340.mp4 + video_1440x2208.mp4 + video_1148x2480.mp4 (H.264/H.265, ≤60fps, 时长≤20s, 单文件≤20MB)"
     video_model_ab: |
       A/B 实测 (2026-12-03, 同源图同运动词):
