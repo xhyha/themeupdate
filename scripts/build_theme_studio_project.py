@@ -483,7 +483,7 @@ def build():
             os.makedirs(sd, exist_ok=True)
             for s in scenes:
                 clean = re.sub(r"_0000\d+_$", "", os.path.splitext(os.path.basename(s))[0])
-                shutil.copy(s, os.path.join(sd, clean + ".png"))
+                shutil.copy(s, os.path.join(sd, clean + ".jpg"))  # 场景壁纸为摄影类JPG, 不伪装PNG
             print(f"  home/scenes/: {len(scenes)} 张场景壁纸")
 
     for dst, pattern in wall_sources:
