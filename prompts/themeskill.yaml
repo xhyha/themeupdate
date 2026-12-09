@@ -338,6 +338,46 @@ legacy_hwt_structure_note: "hwt 由 Theme Studio Pro 打包产出; EMUI 兼容�
 # 4.5 主题引擎脚本规范（HarmonyOS 5.0+ 主题引擎规范·更新 2026-05-26）
 # ============================================================
 engine_xml_syntax:
+  # 以下均为官方文档原文验证(2026-12-09 提取: 基础功能各页 + 表1/表2)
+  verified_root_tags:
+    - 锁屏 <Lockscreen>
+    - 桌面 <Wallpaper>
+    - 一镜到底 <LongTake>
+    - 百变卡片 <Widget>
+    - 充电动效 <ChargingSkin>
+  verified_devices: [直板机, 折叠屏, 平板]
+  lockscreen_root_attrs: |
+    <Lockscreen version="1" screenWidth="1080" frameRate="30" vibrate="false" displayDesktop="true">
+    # frameRate 默认60, 官方推荐30 (效果与功耗平衡)
+  var_element: |
+    <Var name="t1" expression="#time/1000*6"/>
+    <Var name="m_angle" expression="#minute*6" threshold="6"/>
+  image_attrs: "x y src centerX centerY angle alpha visibility(表达式: <=0不可见 >0可见, true/false)"
+  animation_elements:
+    alphaanimation: "<AlphaAnimation delay repeat><Alpha a=0..255 time=ms/></AlphaAnimation> (0=无限循环)"
+    positionanimation: <PositionAnimation>
+    rotationanimation: <RotationAnimation>
+    sizeanimation: "<SizeAnimation repeat><Size w h time=ms/></SizeAnimation>"
+    frameanimation: <FrameAnimation>
+  time_view: |
+    <Time src="time.png" space="0"/> → 需备 time_0..9.png 十张数字图 + time_dot.png 冒号图
+    (与AOD single_number_x/single_colon 同构; 每脚本仅支持一个time标签)
+    子动画: <AlphaAnimation><Alpha a="0" time="0"/><Alpha a="255" time="1000"/></AlphaAnimation>
+  gif_apng: |
+    <Image src="x.gif" loop="true"/> — GIF <5MB动态显示, >=5MB静态
+    <Image src="x.png" supportApng="true" apngLoopCount="-1"/> — APNG减少脚本量提升性能
+  edittext_custom: |
+    用户自定义文案: EditGroup(最多7组) + EditText(默认文案, editId) + Button>Trigger action="up" > EditCommand editId
+    限额: 每组<=15条自定义文案, 每条<=18字符
+  trigger_event: '<Trigger action="up">…</Trigger> — 触摸事件机制(action=up/down)'
+  oneshot_一镜到底: |
+    独立模块, 锁屏/桌面不可与其他动效共用
+    结构: description.xml 加 <wallpaper>HWThemeEngine</wallpaper>; com.huawei.aod 文件;
+    wallpaper/ 目录 manifest.xml+桌面图片; unlock/lockscreen/ one_take.xml+图片
+    one_take.xml: <OneShot width height><Res><Image id src/></Res><Aod><Item resId x y alpha scaleY/></Aod>
+    <Lock>…</Lock><Launcher>…</Launcher><Aod2Lock><Item resId property="y" values keys interpolators duration/></Aod2Lock>…
+    建议图纸 1080×1920; 5种状态转换: 锁屏→AOD/锁屏→桌面/AOD→桌面/AOD→锁屏/桌面→AOD
+  charging_root: "<ChargingSkin> (官方表1验证; 不可用自造标签)"
   spec_structure:
     chapters: [引擎介绍, 应用位置, 2D基础动效, 2D高级动效]
     nav_also: [3D高级动效]

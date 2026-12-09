@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 充电动效: 官方语法原文; turbo_status=2 为快充 -->
-<Charging>
+<ChargingSkin>
   <Video name="video1" h="#h" looping="true" play="true" sound="0" src="turbo.mp4" scaleType="center_crop" isTransparent="true" visibility="eq(#turbo_status,2)" w="#w" />
   <Video name="video2" h="#h" looping="true" play="true" sound="0" src="charge.mp4" scaleType="center_crop" isTransparent="true" visibility="ne(#turbo_status,2)" w="#w" />
-</Charging>
+</ChargingSkin>

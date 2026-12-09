@@ -358,7 +358,7 @@ def write_charge_script():
     if not (turbo or charge):
         return
     lines = ['<?xml version="1.0" encoding="utf-8"?>',
-             '<!-- 充电动效: 官方语法原文; turbo_status=2 为快充 -->',
+             '<!-- 充电动效: 根标签<ChargingSkin>(官方表1验证); turbo_status=2 为快充 -->',
              '<Charging>']
     if turbo:
         lines.append('  <Video name="video1" h="#h" looping="true" play="true" sound="0" '
@@ -368,7 +368,7 @@ def write_charge_script():
         lines.append('  <Video name="video2" h="#h" looping="true" play="true" sound="0" '
                      'src="charge.mp4" scaleType="center_crop" isTransparent="true" '
                      'visibility="ne(#turbo_status,2)" w="#w" />')
-    lines.append('</Charging>')
+    lines.append('</ChargingSkin>')
     with open(os.path.join(sd, "charge.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
     print(f"  skins/charge/charge.xml (turbo={turbo} charge={charge})")
