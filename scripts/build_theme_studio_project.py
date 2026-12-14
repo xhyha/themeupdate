@@ -209,7 +209,7 @@ def write_aod_digits():
 
 
 def write_aod_frames():
-    """帧动画组: 熄屏背景 + 星光闪烁变化 ×8 帧"""
+    """帧动画组: 熄屏背景 + 星光闪烁变化 ×30 帧 (官方要求≥30张)"""
     src = os.path.join(PROJECT, "aod", "bj.png")
     if not os.path.isfile(src):
         return
@@ -217,20 +217,22 @@ def write_aod_frames():
     W, H = base.size
     fd = os.path.join(PROJECT, "aod", "frames")
     os.makedirs(fd, exist_ok=True)
+    for old in glob.glob(os.path.join(fd, "*.png")):
+        os.remove(old)
     random.seed(42)
     stars = [(random.randint(40, W - 40), random.randint(30, H - 30),
-              random.randint(0, 7)) for _ in range(26)]
+              random.randint(0, 29)) for _ in range(26)]
     gold = [(255, 214, 130), (160, 240, 220), (255, 250, 240)]
-    for f in range(8):
+    for f in range(30):
         im = base.copy()
         d = ImageDraw.Draw(im, "RGBA")
         for x, y, phase in stars:
-            a = 90 + int(70 * abs((f + phase) % 8 - 4) / 4)
+            a = 90 + int(70 * abs((f + phase) % 30 - 15) / 15)
             r = 2 + (f + phase) % 3
             d.ellipse([x - r, y - r, x + r, y + r],
                       fill=gold[(phase + f) % 3] + (a,))
         im.convert("RGB").save(os.path.join(fd, f"frame_{f+1:03d}.png"), optimize=True)
-    print(f"  aod/frames/: 帧动画 ×8 (星光呼吸循环)")
+    print(f"  aod/frames/: 帧动画 ×30 (星光呼吸循环)")
 
 
 def video_wall(src, w, h, dst):
