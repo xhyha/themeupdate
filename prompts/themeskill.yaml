@@ -278,7 +278,7 @@ theme_studio_project:
       preview/ cover_aod.jpg (1080×1920) + preview_aod_0/1.jpg (1080×2160)
     bj: "aod/bj.png 1080×492 (2026-12-04 用户口径, 与官方744并存)"
     bj: "aod/bj.png 1080×492 (2026-12-04 用户口径, 与官方744并存)"
-    frames: "aod/frames/ 工程帧动画(1080×492)"
+    frames: "aod/frames/ 工程帧动画(1080×492)" — 官方要求至少30张 (frame_001..030.png 循环)
     digit_clock:
       format: PNG
       digit_size: 120×192
